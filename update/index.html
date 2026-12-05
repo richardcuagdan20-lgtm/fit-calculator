@@ -67,6 +67,63 @@ td input{padding:8px 10px}
   table{min-width:720px}
   .spec{grid-template-columns:1fr}
 }
+
+/* ---------- Articles tab ---------- */
+.arthead{gap:8px;margin:0 0 10px}
+.arthead input[type=search]{flex:1 1 260px;width:auto}
+.arthead select{flex:0 0 170px;width:auto}
+.alist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.alist li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:center;cursor:pointer}
+.alist li:hover{border-color:#3a4150}
+.alist img{width:72px;height:48px;object-fit:cover;border-radius:8px;background:#0c0e12;flex:0 0 72px}
+.alist .t{font-weight:700;margin:0 0 2px}
+.alist .u{color:var(--mut);font-size:12px;overflow-wrap:anywhere}
+.alist .m{flex:1;min-width:0}
+.badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:2px 8px;margin:0 4px 0 0;background:#2a2f3a;color:#cbd2e0;vertical-align:middle}
+.badge.dr{background:rgba(245,158,11,.18);color:#fcd34d}.badge.nw{background:rgba(34,197,94,.16);color:#86efac}.badge.ed{background:rgba(96,165,250,.16);color:#93c5fd}.badge.lk{background:#2a2f3a;color:#9aa3b5}
+.aed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.aprev{position:sticky;top:76px}
+.aprev iframe{width:100%;height:calc(100vh - 150px);min-height:520px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.plabel{color:var(--mut);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin:0 0 6px}
+.cnt{float:right;font-weight:600;text-transform:none;letter-spacing:0}
+.cnt.bad{color:#fbbf24}
+.urlp{font:13px ui-monospace,Menlo,monospace;color:#9fb4d8;margin:6px 0 0;overflow-wrap:anywhere}
+.serp{background:#fff;color:#202124;border-radius:10px;padding:12px 14px;margin-top:12px;font-family:Arial,sans-serif}
+.serp .st{color:#1a0dab;font-size:18px;line-height:1.3;margin:0 0 2px}.serp .su{color:#006621;font-size:13px;margin:0 0 3px;overflow-wrap:anywhere}.serp .sd{color:#4d5156;font-size:13px;margin:0}
+.heroimg{width:100%;max-height:220px;object-fit:cover;border-radius:10px;background:#0c0e12;display:block;margin:0 0 10px;border:1px solid var(--line)}
+.tb{display:flex;flex-wrap:wrap;gap:4px;padding:6px;background:#0c0e12;border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;position:sticky;top:64px;z-index:3}
+.tb button{background:#232836;color:var(--tx);border:1px solid var(--line);border-radius:7px;min-width:34px;height:32px;padding:0 9px;font:600 13px/1 inherit;cursor:pointer}
+.tb button:hover{background:#2e3442}.tb button.on{background:var(--red);border-color:var(--red)}
+.tb .sep{width:1px;background:var(--line);margin:3px 2px}
+.rte{min-height:380px;background:#fff;color:#18181b;border:1px solid var(--line);border-radius:0 0 10px 10px;padding:16px 18px;font:16px/1.6 Georgia,"Times New Roman",serif;outline:none;overflow-wrap:anywhere}
+.rte:focus{box-shadow:0 0 0 2px rgba(230,0,18,.45)}
+.rte h2{font:700 22px/1.3 -apple-system,Segoe UI,Roboto,sans-serif;margin:1.2em 0 .5em}.rte h3{font:700 18px/1.3 -apple-system,Segoe UI,Roboto,sans-serif;margin:1em 0 .4em}
+.rte p{margin:0 0 .9em}.rte a{color:#1d4ed8}.rte img{max-width:100%;height:auto;border-radius:6px}
+.rte table{border-collapse:collapse;width:100%;min-width:0!important;margin:0 0 1em;font:14px/1.4 -apple-system,Segoe UI,Roboto,sans-serif}.rte th,.rte td{border:1px solid #d4d4d8;padding:6px 8px;color:#18181b;text-transform:none;letter-spacing:0;font-size:14px}
+.rte th{background:#f4f4f5}.rte blockquote{border-left:3px solid #e60012;margin:0 0 1em;padding:4px 14px;color:#3f3f46}
+.rte .box{background:#f4f4f5;border-radius:8px;padding:10px 14px;margin:0 0 1em}
+.rte[contenteditable=false]{background:#f4f4f5;opacity:.85}
+.rtehtml{min-height:380px;border-radius:0 0 10px 10px;font:13px/1.5 ui-monospace,Menlo,monospace}
+.warnbox{border-left:3px solid var(--warn);background:rgba(245,158,11,.07);border-radius:6px;padding:8px 12px;margin:12px 0 0;color:#fcd34d;font-size:13px}
+.warnbox ul{margin:4px 0 0;padding-left:18px}.warnbox.okb{border-color:var(--ok);background:rgba(34,197,94,.07);color:#86efac}
+.abar{position:sticky;bottom:0;z-index:5;background:rgba(15,17,21,.96);border-top:1px solid var(--line);margin:16px -18px 0;padding:12px 18px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.abar .sp{flex:1}
+.btn.ok2{background:#15803d}.btn.lnk{background:none;color:#9aa3b5;text-decoration:underline;padding:10px 6px}
+.modal{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal .mbox{background:var(--card);border:1px solid var(--line);border-radius:14px;width:min(1000px,100%);max-height:100%;display:flex;flex-direction:column}
+.modal .mhead{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.modal .mhead h3{margin:0;font-size:16px;flex:1}
+.modal iframe{width:100%;height:70vh;border:0;background:#fff}
+.modal .mfoot{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.pvw{display:flex;gap:6px}.pvw button{background:#232836;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}.pvw button.on{background:#3b4252}
+.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;padding:12px 16px;overflow:auto}
+.igrid button{background:#0c0e12;border:2px solid transparent;border-radius:10px;padding:0;cursor:pointer;color:var(--mut);font-size:11px;overflow:hidden;text-align:left}
+.igrid button:hover,.igrid button:focus{border-color:var(--red)}
+.igrid img{width:100%;height:86px;object-fit:cover;display:block}
+.igrid span{display:block;padding:4px 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:900px){.aed{grid-template-columns:1fr}.aprev{position:static}.aprev iframe{height:70vh;min-height:420px}.tb{top:58px}}
+.fmsg{display:none!important} /* no floating Messenger button inside the private editor */
+@media(max-width:600px){.abar{gap:6px;padding:10px 12px;margin:16px -18px 0}.abar .sp{display:none}.abar .btn{flex:1 1 0;padding:11px 6px}.abar .btn.lnk{flex:1 1 100%;text-align:left;padding:0 2px 4px;font-size:13px}}
 </style>
 <link rel="stylesheet" href="/assets/fmsg.css?v=15417f02"></head>
 <body>
@@ -86,6 +143,7 @@ td input{padding:8px 10px}
 <main>
   <div class="tabs" role="tablist">
     <button class="tab" type="button" role="tab" id="tabbtn_edit" aria-selected="true">Edit website</button>
+    <button class="tab" type="button" role="tab" id="tabbtn_art" aria-selected="false">Articles</button>
     <button class="tab" type="button" role="tab" id="tabbtn_guide" aria-selected="false">Access guide</button>
   </div>
   <div id="tab_edit">
@@ -156,6 +214,95 @@ td input{padding:8px 10px}
     </div>
     <div id="guide_body" hidden></div>
   </div>
+  <div id="tab_art" role="tabpanel" hidden>
+    <div id="art_keyrow" class="card" hidden>
+      <label for="art_key">Publish key</label>
+      <div class="row"><input id="art_key" type="password" autocomplete="current-password" spellcheck="false" style="flex:1 1 220px;width:auto"><button class="btn g" type="button" id="art_key_ok">Use key</button></div>
+      <p class="hint">Needed to see your drafts and to save or publish. Same key as on the Edit website tab (vault entry “Mitsubishi SJDM publish key”).</p>
+    </div>
+    <div id="art_list_view">
+      <div class="row arthead">
+        <input id="art_q" type="search" placeholder="Search articles by title or URL" aria-label="Search articles">
+        <select id="art_filter" aria-label="Filter articles"><option value="">All articles</option><option value="draft">Drafts</option><option value="new">Written here</option><option value="edited">Edited here</option></select>
+        <button class="btn" type="button" id="art_new">+ New article</button>
+      </div>
+      <p class="hint" id="art_count">Loading articles…</p>
+      <p id="art_err" class="note" hidden></p>
+      <ul id="art_list" class="alist"></ul>
+    </div>
+    <div id="art_edit_view" hidden>
+      <div class="row" style="margin:0 0 12px"><button class="btn g" type="button" id="art_back">← All articles</button><span id="art_badges"></span></div>
+      <div class="aed">
+        <div class="aform">
+          <div class="card">
+            <label for="a_title">Title (the big heading on the page) <span class="cnt" id="a_title_n"></span></label>
+            <input id="a_title" maxlength="160" placeholder="e.g. Xpander GLS AT in San Jose del Monte (SJDM): what to know">
+            <p class="hint">Site rule: include “SJDM” or “San Jose del Monte” in the title.</p>
+            <div style="margin-top:12px"><label for="a_seo">Google title (optional) <span class="cnt" id="a_seo_n"></span></label>
+            <input id="a_seo" maxlength="160" placeholder="Leave empty to use the title. Keep it under 60 characters."></div>
+            <div style="margin-top:12px"><label for="a_desc">Google description <span class="cnt" id="a_desc_n"></span></label>
+            <textarea id="a_desc" maxlength="400" style="min-height:76px" placeholder="1–2 sentences, about 150 characters. Mention SJDM / San Jose del Monte and what the reader gets."></textarea></div>
+            <div class="serp" aria-label="How it may look on Google"><p class="st" id="serp_t"></p><p class="su" id="serp_u"></p><p class="sd" id="serp_d"></p></div>
+          </div>
+          <div class="card grid">
+            <div><label for="a_base">Section</label><select id="a_base"></select></div>
+            <div><label for="a_date">Date</label><input id="a_date" type="date"></div>
+            <div style="grid-column:1/-1"><label for="a_slug">Web address (slug)</label><input id="a_slug" maxlength="90" spellcheck="false" placeholder="lowercase-words-with-dashes">
+            <p class="urlp" id="a_url"></p><p class="hint" id="a_slug_hint"></p></div>
+            <p class="hint" style="grid-column:1/-1;margin:0">Every article is listed on Guides &amp; Tips (newest first), in the sitemap and in llms.txt once published.</p>
+          </div>
+          <div class="card">
+            <label>Header image</label>
+            <img id="a_hero" class="heroimg" alt="">
+            <div class="row"><button class="btn g" type="button" id="a_hero_up">Upload photo</button><button class="btn g" type="button" id="a_hero_pick">Pick a website photo</button></div>
+            <input id="a_hero_file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+            <div style="margin-top:12px"><label for="a_alt">Describe the photo (alt text)</label><input id="a_alt" maxlength="220" placeholder="e.g. Mitsubishi Xpander GLS in Red Metallic"></div>
+          </div>
+          <div class="card">
+            <label>Article body</label>
+            <div class="tb" id="a_tb" role="toolbar" aria-label="Formatting">
+              <button type="button" data-cmd="h2" title="Heading">H2</button><button type="button" data-cmd="h3" title="Sub-heading">H3</button><button type="button" data-cmd="p" title="Normal text">¶</button><span class="sep"></span>
+              <button type="button" data-cmd="bold" title="Bold"><b>B</b></button><button type="button" data-cmd="italic" title="Italic"><i>I</i></button><span class="sep"></span>
+              <button type="button" data-cmd="ul" title="Bullet list">• List</button><button type="button" data-cmd="ol" title="Numbered list">1. List</button><button type="button" data-cmd="quote" title="Quote">❝</button><span class="sep"></span>
+              <button type="button" data-cmd="link" title="Add link">Link</button><button type="button" data-cmd="unlink" title="Remove link">Unlink</button><button type="button" data-cmd="img" title="Insert photo">Photo</button><button type="button" data-cmd="table" title="Insert table">Table</button><span class="sep"></span>
+              <button type="button" data-cmd="undo" title="Undo">↶</button><button type="button" data-cmd="redo" title="Redo">↷</button><button type="button" data-cmd="html" title="Edit the HTML code">HTML</button>
+            </div>
+            <div id="a_body" class="rte" contenteditable="true" spellcheck="true"></div>
+            <textarea id="a_html" class="rtehtml" hidden spellcheck="false"></textarea>
+            <input id="a_body_file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+            <p class="hint" id="a_lock" hidden></p>
+            <p class="hint">Use H2 for sections and H3 inside them. Financing wording: “Pre-qualified, subject to bank approval.” Never guess a price or spec; use only official figures. Scripts and embeds are removed automatically.</p>
+            <div id="a_warn"></div>
+          </div>
+        </div>
+        <div class="aprev">
+          <p class="plabel">Live preview (how the page will look)</p>
+          <iframe id="a_live" title="Live preview" sandbox="allow-same-origin"></iframe>
+        </div>
+      </div>
+      <div class="abar">
+        <button class="btn lnk" type="button" id="a_discard" hidden>Discard draft</button>
+        <button class="btn lnk" type="button" id="a_unpub" hidden>Unpublish</button>
+        <span class="sp"></span>
+        <button class="btn g" type="button" id="a_prev">Preview</button>
+        <button class="btn g" type="button" id="a_draft">Save draft</button>
+        <button class="btn" type="button" id="a_pub">Publish…</button>
+      </div>
+    </div>
+    <div class="modal" id="a_modal" hidden>
+      <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="a_modal_t">
+        <div class="mhead"><h3 id="a_modal_t">Preview</h3><div class="pvw"><button type="button" id="pv_d" class="on">Desktop</button><button type="button" id="pv_m">Phone</button></div></div>
+        <div style="overflow:auto;display:flex;justify-content:center;background:#0c0e12"><iframe id="a_full" title="Full preview" sandbox="allow-same-origin"></iframe></div>
+        <div class="mfoot"><span class="hint" id="a_modal_hint" style="flex:1;margin:0"></span><button class="btn g" type="button" id="a_modal_x">Back to editing</button><button class="btn ok2" type="button" id="a_modal_go" hidden>Publish now</button></div>
+      </div>
+    </div>
+    <div class="modal" id="i_modal" hidden>
+      <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="i_modal_t">
+        <div class="mhead"><h3 id="i_modal_t">Pick a website photo</h3><input id="i_q" type="search" placeholder="Filter photos" style="width:200px"><button class="btn g" type="button" id="i_modal_x">Close</button></div>
+        <div class="igrid" id="i_grid"></div>
+      </div>
+    </div>
+  </div>
 </main>
 </div>
 <div class="foot" id="foot" hidden>
@@ -163,7 +310,7 @@ td input{padding:8px 10px}
   <button class="btn" type="button" id="publish">Publish to website</button>
 </div>
 <div class="toast" id="toast"></div>
-<script id="data" type="application/json">{"site": {"application_form_app": "https://richard-mitsu-application-form.grok.me", "email": "richard.cuagdan20@gmail.com", "facebook": "https://www.facebook.com/504759566043148", "freebies": ["Full tint", "Floor mats", "Seat cover (fabric seats)", "Reverse camera", "Early warning device", "Basic tools", "Umbrella", "Microfiber cloth", "Keychain"], "hours": "Monday to Saturday, 8:00 AM to 5:00 PM", "hours_close": "17:00", "hours_open": "08:00", "inclusions": ["3 years LTO registration", "3 years TPL insurance", "1 year comprehensive insurance, rate locked for 3 years", "Chattel mortgage", "Free labor up to 5,000 km", "3 years warranty"], "messenger": "https://m.me/504759566043148", "models": {"mirage": {"name": "Mirage", "cat": "Hatchback", "blurb": "A compact five-door hatchback with a 1.2L MIVEC engine and a 4.6-meter turning radius, made for narrow streets, tight parking and an easy first-car budget.", "who": "first-time owners, solo commuters and young professionals who mostly drive in the city", "specs": [["Engine", "1.2L (1,193 cc) 3-cylinder DOHC MIVEC gasoline (3A92), Euro 4"], ["Max power / torque", "77.52 PS / 100 Nm"], ["Transmission", "5-speed manual or INVECS-III CVT"], ["Minimum turning radius", "4.6 m"], ["Fuel tank", "35 L"], ["Seating", "5"]]}, "mirage-g4": {"name": "Mirage G4", "cat": "Sedan", "blurb": "A compact, fuel-sipping sedan that is easy to park around SJDM and Metro Manila and gentle on a first-car budget.", "who": "first-time buyers, daily commuters and young professionals", "specs": [["Engine", "1.2L (1,193 cc) D4 MPI VVT gasoline"], ["Max power / torque", "78 PS / 100 Nm"], ["Transmission", "5-speed manual or CVT"], ["Seating", "5"]]}, "xpander": {"name": "Xpander", "cat": "7-seater MPV", "blurb": "The family MPV built around Filipino life: seven seats, high ground clearance for flooded streets, and a cabin that handles provincial trips. Also available as the crossover-styled Xpander Cross.", "who": "growing families, carpool parents, and OFW families who want one car for school runs and weekend trips", "specs": [["Engine", "1.5L in-line 4 DOHC 16-valve MIVEC gasoline"], ["Max power / torque", "105 PS / 141 Nm"], ["Transmission", "5-speed manual or 4-speed automatic"], ["Seating", "7"]]}, "xforce": {"name": "Xforce", "cat": "Compact SUV", "blurb": "A compact SUV with bold styling and a raised driving position, sized for city streets but ready for out-of-town weekends.", "who": "young families and professionals moving up from a sedan or hatchback", "specs": [["Engine", "1.5L gasoline"], ["Transmission", "CVT"], ["Drivetrain", "2WD"]]}, "destinator": {"name": "Destinator", "cat": "7-seater SUV", "blurb": "Mitsubishi's newest 7-seat SUV, with a turbocharged 1.5L engine and a roomy, tech-forward cabin.", "who": "families stepping up from an MPV who want more power, comfort and safety tech", "specs": [["Engine", "1.5L turbocharged gasoline (4B40), Euro 4"], ["Max power / torque", "163 PS / 250 Nm"], ["Transmission", "CVT"], ["Seating", "7"]]}, "outlander-phev": {"name": "Outlander PHEV", "cat": "Plug-in hybrid SUV", "blurb": "Mitsubishi's plug-in hybrid SUV: drive on electricity for everyday trips and let the gasoline engine take over for long ones.", "who": "buyers who want electrified driving without range worries", "specs": [["Powertrain", "2.4L gasoline plug-in hybrid"], ["Drivetrain", "AWD"]]}, "montero-sport": {"name": "Montero Sport", "cat": "7-seater diesel SUV", "blurb": "The full-size diesel SUV, including the Black Series. Built on a ladder frame for long drives, rough roads and heavy loads.", "who": "executives, large families and anyone who drives far from the city often", "specs": [["Engine", "2.4L (2,442 cc) 4N15 MIVEC intercooled turbo diesel, Euro 4"], ["Max power / torque", "181 PS / 430 Nm"], ["Transmission", "6-speed manual or 8-speed automatic"], ["Seating", "7"]]}, "triton": {"name": "Triton", "cat": "Pickup", "blurb": "A tough diesel pickup that works hard on weekdays and still feels comfortable for the family on weekends.", "who": "contractors, farm and resort owners, and anyone who needs a cargo bed", "specs": [["Engine", "2.4L 4N16 intercooled turbo diesel"], ["Transmission", "6-speed manual or automatic (by variant)"], ["Drivetrain", "2WD or 4WD (by variant)"]]}, "l300": {"name": "L300", "cat": "Commercial", "blurb": "The workhorse of Philippine small businesses, available as a cab and chassis for custom bodies or as a ready-to-work dual-AC unit.", "who": "business owners in delivery, hauling, catering, hardware and retail", "specs": [["Engine", "2.2L 16-valve DOHC (4N14) turbo-intercooled diesel, Euro 4"], ["Transmission", "5-speed manual"], ["Fuel", "Diesel"]]}, "versa-van": {"name": "Versa Van", "cat": "15-seater diesel van", "blurb": "A full-size diesel van for shuttle services, company transport and big families who travel together.", "who": "shuttle and tour operators, companies and large families", "specs": [["Engine", "2.5L (2,488 cc) DOHC 16-valve VGS turbo diesel"], ["Max power / torque", "129 PS / 356 Nm"], ["Transmission", "5-speed manual"], ["Drivetrain", "2WD"], ["Seating", "15 (including driver)"], ["Colors", "Silver Metallic, White Solid"]]}}, "office_note": "Message me before you visit so I can have your preferred unit ready for viewing or a test drive.", "phone_display": "0954 291 1201", "phone_e164": "+639542911201", "promo": {"year": 2026, "month": 11, "updated": "2026-11-04"}, "promo_labels": {"lowest_dp": "Lowest DP", "lowest_dp_tl": "Pinakamababang DP", "lowest_monthly": "Lowest Monthly", "lowest_monthly_tl": "Pinakamababang monthly"}, "service_area": "Serving San Jose del Monte (SJDM), Bulacan and Quezon City. Message or call for showroom visits and directions."}, "models": [{"slug": "mirage", "name": "Mirage", "cat": "Hatchback", "blurb": "A compact five-door hatchback with a 1.2L MIVEC engine and a 4.6-meter turning radius, made for narrow streets, tight parking and an easy first-car budget.", "who": "first-time owners, solo commuters and young professionals who mostly drive in the city", "specs": [["Engine", "1.2L (1,193 cc) 3-cylinder DOHC MIVEC gasoline (3A92), Euro 4"], ["Max power / torque", "77.52 PS / 100 Nm"], ["Transmission", "5-speed manual or INVECS-III CVT"], ["Minimum turning radius", "4.6 m"], ["Fuel tank", "35 L"], ["Seating", "5"]]}, {"slug": "mirage-g4", "name": "Mirage G4", "cat": "Sedan", "blurb": "A compact, fuel-sipping sedan that is easy to park around SJDM and Metro Manila and gentle on a first-car budget.", "who": "first-time buyers, daily commuters and young professionals", "specs": [["Engine", "1.2L (1,193 cc) D4 MPI VVT gasoline"], ["Max power / torque", "78 PS / 100 Nm"], ["Transmission", "5-speed manual or CVT"], ["Seating", "5"]]}, {"slug": "xpander", "name": "Xpander", "cat": "7-seater MPV", "blurb": "The family MPV built around Filipino life: seven seats, high ground clearance for flooded streets, and a cabin that handles provincial trips. Also available as the crossover-styled Xpander Cross.", "who": "growing families, carpool parents, and OFW families who want one car for school runs and weekend trips", "specs": [["Engine", "1.5L in-line 4 DOHC 16-valve MIVEC gasoline"], ["Max power / torque", "105 PS / 141 Nm"], ["Transmission", "5-speed manual or 4-speed automatic"], ["Seating", "7"]]}, {"slug": "xforce", "name": "Xforce", "cat": "Compact SUV", "blurb": "A compact SUV with bold styling and a raised driving position, sized for city streets but ready for out-of-town weekends.", "who": "young families and professionals moving up from a sedan or hatchback", "specs": [["Engine", "1.5L gasoline"], ["Transmission", "CVT"], ["Drivetrain", "2WD"]]}, {"slug": "destinator", "name": "Destinator", "cat": "7-seater SUV", "blurb": "Mitsubishi's newest 7-seat SUV, with a turbocharged 1.5L engine and a roomy, tech-forward cabin.", "who": "families stepping up from an MPV who want more power, comfort and safety tech", "specs": [["Engine", "1.5L turbocharged gasoline (4B40), Euro 4"], ["Max power / torque", "163 PS / 250 Nm"], ["Transmission", "CVT"], ["Seating", "7"]]}, {"slug": "outlander-phev", "name": "Outlander PHEV", "cat": "Plug-in hybrid SUV", "blurb": "Mitsubishi's plug-in hybrid SUV: drive on electricity for everyday trips and let the gasoline engine take over for long ones.", "who": "buyers who want electrified driving without range worries", "specs": [["Powertrain", "2.4L gasoline plug-in hybrid"], ["Drivetrain", "AWD"]]}, {"slug": "montero-sport", "name": "Montero Sport", "cat": "7-seater diesel SUV", "blurb": "The full-size diesel SUV, including the Black Series. Built on a ladder frame for long drives, rough roads and heavy loads.", "who": "executives, large families and anyone who drives far from the city often", "specs": [["Engine", "2.4L (2,442 cc) 4N15 MIVEC intercooled turbo diesel, Euro 4"], ["Max power / torque", "181 PS / 430 Nm"], ["Transmission", "6-speed manual or 8-speed automatic"], ["Seating", "7"]]}, {"slug": "triton", "name": "Triton", "cat": "Pickup", "blurb": "A tough diesel pickup that works hard on weekdays and still feels comfortable for the family on weekends.", "who": "contractors, farm and resort owners, and anyone who needs a cargo bed", "specs": [["Engine", "2.4L 4N16 intercooled turbo diesel"], ["Transmission", "6-speed manual or automatic (by variant)"], ["Drivetrain", "2WD or 4WD (by variant)"]]}, {"slug": "l300", "name": "L300", "cat": "Commercial", "blurb": "The workhorse of Philippine small businesses, available as a cab and chassis for custom bodies or as a ready-to-work dual-AC unit.", "who": "business owners in delivery, hauling, catering, hardware and retail", "specs": [["Engine", "2.2L 16-valve DOHC (4N14) turbo-intercooled diesel, Euro 4"], ["Transmission", "5-speed manual"], ["Fuel", "Diesel"]]}, {"slug": "versa-van", "name": "Versa Van", "cat": "15-seater diesel van", "blurb": "A full-size diesel van for shuttle services, company transport and big families who travel together.", "who": "shuttle and tour operators, companies and large families", "specs": [["Engine", "2.5L (2,488 cc) DOHC 16-valve VGS turbo diesel"], ["Max power / torque", "129 PS / 356 Nm"], ["Transmission", "5-speed manual"], ["Drivetrain", "2WD"], ["Seating", "15 (including driver)"], ["Colors", "Silver Metallic, White Solid"]]}], "optionAB": [{"a_dp": 18000, "a_mo": 14833, "b_dp": 108000, "b_mo": 14079, "family": "Mirage Hatchback", "flags": "", "fuel": null, "srp": 720000, "unit": "Mirage GLX 1.2G MT"}, {"a_dp": 23000, "a_mo": 16090, "b_dp": 118000, "b_mo": 14079, "family": "Mirage Hatchback", "flags": "", "fuel": null, "srp": 781000, "unit": "Mirage GLX 1.2G CVT"}, {"a_dp": 3000, "a_mo": 16337, "a_old": [58000, 15316], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 93000, "b_mo": 14295, "family": "Mirage G4", "flags": "20% promo DP ₱13,000 ≤ ₱13K → Option A uses 25% MMFP tier", "fuel": 20000, "srp": 793000, "unit": "Mirage G4 GLX 1.2G M/T"}, {"a_dp": 3000, "a_mo": 17326, "a_old": [33000, 16243], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 73000, "b_mo": 15160, "family": "Mirage G4", "flags": "20% promo DP ₱3,000 ≤ ₱13K → Option A uses 25% MMFP tier", "fuel": 20000, "srp": 841000, "unit": "Mirage G4 GLX 1.2G CVT"}, {"a_dp": 3000, "a_mo": 19304, "a_old": [53000, 18097], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 98000, "b_mo": 16891, "family": "Mirage G4", "flags": "20% promo DP ₱3,000 ≤ ₱13K → Option A uses 25% MMFP tier", "fuel": 20000, "srp": 937000, "unit": "Mirage G4 GLS 1.2G CVT"}, {"a_dp": 23000, "a_mo": 22641, "a_old": [33000, 23284], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 148000, "b_mo": 19811, "family": "Xpander", "flags": "", "fuel": 80000, "srp": 1099000, "unit": "Xpander GLX 1.5G 2WD M/T"}, {"a_dp": 28000, "a_mo": 23877, "a_old": [38000, 24555], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 158000, "b_mo": 20892, "family": "Xpander", "flags": "", "fuel": 80000, "srp": 1159000, "unit": "Xpander GLX 1.5G 2WD A/T"}, {"a_dp": 18000, "a_mo": 25938, "a_old": [23000, 26674], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 158000, "b_mo": 22695, "family": "Xpander", "flags": "", "fuel": 80000, "srp": 1259000, "unit": "Xpander GLS 1.5G 2WD A/T"}, {"a_dp": 13000, "a_mo": 26247, "a_old": [23000, 26992], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row ; DP from base variant Xpander GLS 1.5G 2WD A/T", "b_dp": 158000, "b_mo": 22965, "family": "Xpander", "flags": "color variant, SRP differs", "fuel": 80000, "srp": 1274000, "unit": "Xpander GLS 1.5G 2WD A/T (Quartz White Pearl)"}, {"a_dp": 8000, "a_mo": 28389, "a_old": [93000, 26614], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 163000, "b_mo": 24841, "family": "Xpander", "flags": "20% promo DP ₱13,000 ≤ ₱13K → Option A uses 25% MMFP tier", "fuel": 80000, "srp": 1378000, "unit": "Xpander Cross 1.5G 2WD A/T (Two-Tone)"}, {"a_dp": 8000, "a_mo": 28698, "a_old": [93000, 26904], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row ; DP from base variant Xpander Cross 1.5G 2WD A/T (Two-Tone)", "b_dp": 163000, "b_mo": 25111, "family": "Xpander", "flags": "color variant, SRP differs; 20% promo DP ₱8,000 ≤ ₱13K → Option A uses 25% MMFP tier", "fuel": 80000, "srp": 1393000, "unit": "Xpander Cross 1.5G 2WD A/T (Two-Tone, Quartz White Pearl)"}, {"a_dp": 28000, "a_mo": 23053, "a_old": [63000, 23708], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 153000, "b_mo": 20171, "family": "Xforce", "flags": "", "fuel": 20000, "srp": 1119000, "unit": "XFORCE GLX 1.5G 2WD CVT"}, {"a_dp": 23000, "a_mo": 23362, "a_old": [58000, 24026], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row ; DP from base variant XFORCE GLX 1.5G 2WD CVT", "b_dp": 153000, "b_mo": 20442, "family": "Xforce", "flags": "color variant, SRP differs", "fuel": 20000, "srp": 1134000, "unit": "XFORCE GLX 1.5G 2WD CVT (Quartz White Pearl)"}, {"a_dp": 43000, "a_mo": 26762, "a_old": [73000, 27521], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 188000, "b_mo": 23416, "family": "Xforce", "flags": "", "fuel": 20000, "srp": 1299000, "unit": "XFORCE GLS 1.5G 2WD CVT (Monotone)"}, {"a_dp": 43000, "a_mo": 26968, "a_old": [78000, 27733], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 193000, "b_mo": 23597, "family": "Xforce", "flags": "", "fuel": 20000, "srp": 1309000, "unit": "XFORCE GLS 1.5G 2WD CVT (Two-Tone)"}, {"a_dp": 38000, "a_mo": 27277, "a_old": [73000, 28051], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row ; DP from base variant XFORCE GLS 1.5G 2WD CVT (Two-Tone)", "b_dp": 188000, "b_mo": 23867, "family": "Xforce", "flags": "color variant, SRP differs", "fuel": 20000, "srp": 1324000, "unit": "XFORCE GLS 1.5G 2WD CVT (Two-Tone, Quartz White Pearl)"}, {"a_dp": 68000, "a_mo": 34219, "a_old": [103000, 35191], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 258000, "b_mo": 29941, "family": "Xforce", "flags": "", "fuel": 20000, "srp": 1661000, "unit": "XFORCE GT 1.5G 2WD CVT"}, {"a_dp": 68000, "a_mo": 34528, "a_old": [103000, 35509], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row ; DP from base variant XFORCE GT 1.5G 2WD CVT", "b_dp": 258000, "b_mo": 30212, "family": "Xforce", "flags": "color variant, SRP differs", "fuel": 20000, "srp": 1676000, "unit": "XFORCE GT 1.5G 2WD CVT (Quartz White Pearl)"}, {"a_dp": 23000, "a_mo": 28616, "a_old": [33000, 29428], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 183000, "b_mo": 25038, "family": "Destinator", "flags": "", "fuel": null, "srp": 1389000, "unit": "Destinator GLX 1.5G Turbo 2WD CVT"}, {"a_dp": 18000, "a_mo": 28925, "a_old": [33000, 29746], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row ; DP from base variant Destinator GLX 1.5G Turbo 2WD CVT", "b_dp": 183000, "b_mo": 25309, "family": "Destinator", "flags": "color variant, SRP differs", "fuel": null, "srp": 1404000, "unit": "Destinator GLX 1.5G Turbo 2WD CVT (Quartz White Pearl)"}, {"a_dp": 68000, "a_mo": 32942, "a_old": [78000, 33877], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 248000, "b_mo": 28824, "family": "Destinator", "flags": "", "fuel": 20000, "srp": 1599000, "unit": "Destinator GLS 1.5G Turbo 2WD CVT"}, {"a_dp": 63000, "a_mo": 33251, "a_old": [78000, 34195], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row ; DP from base variant Destinator GLS 1.5G Turbo 2WD CVT", "b_dp": 248000, "b_mo": 29094, "family": "Destinator", "flags": "color variant, SRP differs", "fuel": 20000, "srp": 1614000, "unit": "Destinator GLS 1.5G Turbo 2WD CVT (Quartz White Pearl)"}, {"a_dp": 3000, "a_mo": 39740, "a_old": [123000, 37256], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 223000, "b_mo": 34772, "family": "Destinator", "flags": "20% promo DP ₱13,000 ≤ ₱13K → Option A uses 25% MMFP tier", "fuel": 80000, "srp": 1929000, "unit": "Destinator GT 1.5G Turbo 2WD CVT (Monotone)"}, {"a_dp": 0, "a_mo": 39946, "a_old": [128000, 37449], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 223000, "b_mo": 34953, "family": "Destinator", "flags": "20% promo DP ₱13,000 ≤ ₱13K → Option A uses 25% MMFP tier", "fuel": 80000, "srp": 1939000, "unit": "Destinator GT 1.5G Turbo 2WD CVT (Two-Tone)"}, {"a_dp": 0, "a_mo": 40256, "a_old": [123000, 37739], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row ; DP from base variant Destinator GT 1.5G Turbo 2WD CVT (Two-Tone)", "b_dp": 223000, "b_mo": 35223, "family": "Destinator", "flags": "color variant, SRP differs; 20% promo DP ₱8,000 ≤ ₱13K → Option A uses 25% MMFP tier", "fuel": 80000, "srp": 1954000, "unit": "Destinator GT 1.5G Turbo 2WD CVT (Two-Tone) (Quartz White"}, {"a_dp": 93000, "a_mo": 27371, "a_old": [138000, 26822], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 288000, "b_mo": 22821, "family": "Triton", "flags": "", "fuel": null, "srp": 1266000, "unit": "Triton GL 2.4D 2WD M/T"}, {"a_dp": 0, "a_mo": 29799, "a_old": [23000, 30297], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 193000, "b_mo": 25777, "family": "Triton", "flags": "", "fuel": null, "srp": 1430000, "unit": "Triton GX 2.4D 2WD A/T"}, {"a_dp": 0, "a_mo": 30063, "a_old": [23000, 30615], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row ; DP from base variant Triton GX 2.4D 2WD A/T", "b_dp": 193000, "b_mo": 26048, "family": "Triton", "flags": "color variant, SRP differs", "fuel": null, "srp": 1445000, "unit": "Triton GX 2.4D 2WD A/T (White Diamond)"}, {"a_dp": 43000, "a_mo": 35205, "a_old": [103000, 34937], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 293000, "b_mo": 29725, "family": "Triton", "flags": "", "fuel": null, "srp": 1649000, "unit": "Triton GLX 2.4D 2WD M/T"}, {"a_dp": 43000, "a_mo": 35466, "a_old": [98000, 35255], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row ; DP from base variant Triton GLX 2.4D 2WD M/T", "b_dp": 293000, "b_mo": 29996, "family": "Triton", "flags": "color variant, SRP differs", "fuel": null, "srp": 1664000, "unit": "Triton GLX 2.4D 2WD M/T (White Diamond)"}, {"a_dp": 3000, "a_mo": 36675, "a_old": [58000, 36759], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 258000, "b_mo": 31275, "family": "Triton", "flags": "", "fuel": null, "srp": 1735000, "unit": "Triton GLX 2.4D 2WD A/T"}, {"a_dp": 3000, "a_mo": 36938, "a_old": [53000, 37077], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row ; DP from base variant Triton GLX 2.4D 2WD A/T", "b_dp": 258000, "b_mo": 31546, "family": "Triton", "flags": "color variant, SRP differs", "fuel": null, "srp": 1750000, "unit": "Triton GLX 2.4D 2WD A/T (White Diamond)"}, {"a_dp": 3000, "a_mo": 41076, "a_old": [128000, 38608], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 248000, "b_mo": 36034, "family": "Triton", "flags": "20% promo DP ₱13,000 ≤ ₱13K → Option A uses 25% MMFP tier", "fuel": null, "srp": 1999000, "unit": "Triton GLS 2.4D 2WD A/T"}, {"a_dp": 3000, "a_mo": 41342, "a_old": [128000, 38898], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row ; DP from base variant Triton GLS 2.4D 2WD A/T", "b_dp": 248000, "b_mo": 36305, "family": "Triton", "flags": "color variant, SRP differs; 20% promo DP ₱8,000 ≤ ₱13K → Option A uses 25% MMFP tier", "fuel": null, "srp": 2014000, "unit": "Triton GLS 2.4D 2WD A/T (White Diamond)"}, {"a_dp": 98000, "a_mo": 27836, "a_old": [138000, 27373], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 293000, "b_mo": 23290, "family": "Triton", "flags": "", "fuel": null, "srp": 1292000, "unit": "Triton GL 2.4D 4WD M/T"}, {"a_dp": 88000, "a_mo": 41751, "a_old": [153000, 41293], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 383000, "b_mo": 35133, "family": "Triton", "flags": "", "fuel": null, "srp": 1949000, "unit": "Triton GLX 2.4D 4WD M/T"}, {"a_dp": 88000, "a_mo": 41876, "a_old": [148000, 41611], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row ; DP from base variant Triton GLX 2.4D 4WD M/T", "b_dp": 378000, "b_mo": 35403, "family": "Triton", "flags": "color variant, SRP differs", "fuel": null, "srp": 1964000, "unit": "Triton GLX 2.4D 4WD M/T (White Diamond)"}, {"a_dp": 0, "a_mo": 48438, "a_old": [148000, 45561], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 288000, "b_mo": 42524, "family": "Triton", "flags": "20% promo DP ₱13,000 ≤ ₱13K → Option A uses 25% MMFP tier", "fuel": null, "srp": 2359000, "unit": "Triton Athlete 2.4D 4WD A/T"}, {"a_dp": 0, "a_mo": 48702, "a_old": [148000, 45851], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row ; DP from base variant Triton Athlete 2.4D 4WD A/T", "b_dp": 288000, "b_mo": 42794, "family": "Triton", "flags": "color variant, SRP differs; 20% promo DP ₱8,000 ≤ ₱13K → Option A uses 25% MMFP tier", "fuel": null, "srp": 2374000, "unit": "Triton Athlete 2.4D 4WD A/T (White Diamond)"}, {"a_dp": 0, "a_mo": 30284, "a_old": [80000, 28265], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from data.py Zero DP monthly (B row inconsistent, CONFIRM)", "b_dp": 80000, "b_mo": 28265, "family": "Montero Sport", "flags": "20% promo DP ₱0 ≤ ₱13K → Option A uses 30% MMFP tier; Option A = Option B (no lower tier >₱13K)", "fuel": null, "srp": 1568000, "unit": "Montero Sport GLX 2.4D 2WD M/T"}, {"a_dp": 0, "a_mo": 30574, "a_old": [80000, 28535], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from data.py Zero DP monthly (B row inconsistent, CONFIRM) ; DP from base variant Montero Sport GLX 2.4D 2WD M/T", "b_dp": 80000, "b_mo": 28535, "family": "Montero Sport", "flags": "color variant, SRP differs; 20% promo DP ₱0 ≤ ₱13K → Option A uses 30% MMFP tier; Option A = Option B (no lower tier >₱13K)", "fuel": null, "srp": 1583000, "unit": "Montero Sport GLX 2.4D 2WD M/T (White Diamond)"}, {"a_dp": 28000, "a_mo": 40997, "a_old": [93000, 40827], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 318000, "b_mo": 34736, "family": "Montero Sport", "flags": "", "fuel": null, "srp": 1927000, "unit": "Montero Sport GLS 2.4D 2WD A/T"}, {"a_dp": 28000, "a_mo": 41386, "a_old": [93000, 41145], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row ; DP from base variant Montero Sport GLS 2.4D 2WD A/T", "b_dp": 323000, "b_mo": 35007, "family": "Montero Sport", "flags": "color variant, SRP differs", "fuel": null, "srp": 1942000, "unit": "Montero Sport GLS 2.4D 2WD A/T (White Diamond)"}, {"a_dp": 88000, "a_mo": 46829, "a_old": [158000, 46399], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 418000, "b_mo": 39477, "family": "Montero Sport", "flags": "", "fuel": null, "srp": 2190000, "unit": "Montero Sport Black Series 2.4D 2WD A/T"}, {"a_dp": 88000, "a_mo": 46957, "a_old": [158000, 46717], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row ; DP from base variant Montero Sport Black Series 2.4D 2WD A/T", "b_dp": 413000, "b_mo": 39748, "family": "Montero Sport", "flags": "color variant, SRP differs", "fuel": null, "srp": 2205000, "unit": "Montero Sport Black Series 2.4D 2WD A/T (White Diamond)"}, {"a_dp": 133000, "a_mo": 53931, "a_old": [208000, 53602], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 503000, "b_mo": 45606, "family": "Montero Sport", "flags": "", "fuel": null, "srp": 2530000, "unit": "Montero Sport Black Series 2.4D 4WD A/T"}, {"a_dp": 133000, "a_mo": 54190, "a_old": [203000, 53920], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row ; DP from base variant Montero Sport Black Series 2.4D 4WD A/T", "b_dp": 503000, "b_mo": 45877, "family": "Montero Sport", "flags": "color variant, SRP differs", "fuel": null, "srp": 2545000, "unit": "Montero Sport Black Series 2.4D 4WD A/T (White Diamond)"}, {"a_dp": 0, "a_mo": 17800, "a_old": [48000, 17564], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 133000, "b_mo": 14944, "family": "L300", "flags": "", "fuel": null, "srp": 829000, "unit": "L300 CAB & CHASIS 2.2D M/T"}, {"a_dp": 0, "a_mo": 21617, "a_old": [53000, 21441], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 158000, "b_mo": 18242, "family": "L300", "flags": "p1 promo DP matches PSB not MMFP (MMFP 20% = ₱48,000)", "fuel": null, "srp": 1012000, "unit": "L300 FB BODY WITH SINGLE AC 2.2D M/T"}, {"a_dp": 0, "a_mo": 22214, "a_old": [58000, 22013], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 163000, "b_mo": 18729, "family": "L300", "flags": "p1 promo DP matches PSB not MMFP (MMFP 20% = ₱53,000)", "fuel": 20000, "srp": 1039000, "unit": "L300 FB BODY WITHDUAL AC 2.2D M/T"}, {"a_dp": 38000, "a_mo": 36059, "a_old": [68000, 37055], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 253000, "b_mo": 31528, "family": "Versa Van", "flags": "p1 promo DP matches PSB not MMFP (MMFP 20% = ₱48,000)", "fuel": null, "srp": 1749000, "unit": "Versa Van GLX 2.5D 2WD M/T"}, {"a_dp": 38000, "a_mo": 36323, "a_old": [63000, 37373], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row ; DP from base variant Versa Van GLX 2.5D 2WD M/T", "b_dp": 253000, "b_mo": 31798, "family": "Versa Van", "flags": "color variant, SRP differs; p1 promo DP matches PSB not MMFP (MMFP 20% = ₱43,000)", "fuel": null, "srp": 1764000, "unit": "Versa Van GLX 2.5D 2WD M/T (White Diamond)"}, {"a_dp": 23000, "a_mo": 36397, "a_old": [53000, 37373], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 243000, "b_mo": 31798, "family": "Versa Van", "flags": "p1 promo DP matches PSB not MMFP (MMFP 20% = ₱33,000)", "fuel": null, "srp": 1764000, "unit": "Versa Van GLX 2.5D 2WD M/T (UPGRADED) 18 SEATER"}, {"a_dp": 128000, "a_mo": 59098, "a_old": [123000, 60340], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 433000, "b_mo": 51339, "family": "Outlander PHEV", "flags": "p1 promo DP matches PSB not MMFP (MMFP 20% = ₱93,000); Outlander sheet anomalies (negative/odd bank DPs; White p1 DP ₱0) — confirm with dealer", "fuel": null, "srp": 2848000, "unit": "OUTLANDER PHEV GT 2.4G AWD"}, {"a_dp": 118000, "a_mo": 59978, "a_old": [288000, 55295], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row ; DP from base variant OUTLANDER PHEV GT 2.4G AWD", "b_dp": 458000, "b_mo": 51609, "family": "Outlander PHEV", "flags": "color variant, SRP differs; 20% promo DP ₱0 ≤ ₱13K → Option A uses 25% MMFP tier; Outlander sheet anomalies (negative/odd bank DPs; White p1 DP ₱0) — confirm with dealer", "fuel": null, "srp": 2863000, "unit": "OUTLANDER PHEV GT 2.4G AWD (White)"}], "families": [{"family": "Mirage Hatchback", "slug": "mirage", "name": "Mirage"}, {"family": "Mirage G4", "slug": "mirage-g4", "name": "Mirage G4"}, {"family": "Xpander", "slug": "xpander", "name": "Xpander"}, {"family": "Xforce", "slug": "xforce", "name": "Xforce"}, {"family": "Destinator", "slug": "destinator", "name": "Destinator"}, {"family": "Triton", "slug": "triton", "name": "Triton"}, {"family": "Montero Sport", "slug": "montero-sport", "name": "Montero Sport"}, {"family": "L300", "slug": "l300", "name": "L300"}, {"family": "Versa Van", "slug": "versa-van", "name": "Versa Van"}, {"family": "Outlander PHEV", "slug": "outlander-phev", "name": "Outlander PHEV"}]}</script>
+<script id="data" type="application/json">{"site": {"application_form_app": "https://richard-mitsu-application-form.grok.me", "email": "richard.cuagdan20@gmail.com", "facebook": "https://www.facebook.com/504759566043148", "freebies": ["Full tint", "Floor mats", "Seat cover (fabric seats)", "Reverse camera", "Early warning device", "Basic tools", "Umbrella", "Microfiber cloth", "Keychain"], "hours": "Monday to Saturday, 8:00 AM to 5:00 PM", "hours_close": "17:00", "hours_open": "08:00", "inclusions": ["3 years LTO registration", "3 years TPL insurance", "1 year comprehensive insurance, rate locked for 3 years", "Chattel mortgage", "Free labor up to 5,000 km", "3 years warranty"], "messenger": "https://m.me/504759566043148", "models": {"mirage": {"name": "Mirage", "cat": "Hatchback", "blurb": "A compact five-door hatchback with a 1.2L MIVEC engine and a 4.6-meter turning radius, made for narrow streets, tight parking and an easy first-car budget.", "who": "first-time owners, solo commuters and young professionals who mostly drive in the city", "specs": [["Engine", "1.2L (1,193 cc) 3-cylinder DOHC MIVEC gasoline (3A92), Euro 4"], ["Max power / torque", "77.52 PS / 100 Nm"], ["Transmission", "5-speed manual or INVECS-III CVT"], ["Minimum turning radius", "4.6 m"], ["Fuel tank", "35 L"], ["Seating", "5"]]}, "mirage-g4": {"name": "Mirage G4", "cat": "Sedan", "blurb": "A compact, fuel-sipping sedan that is easy to park around SJDM and Metro Manila and gentle on a first-car budget.", "who": "first-time buyers, daily commuters and young professionals", "specs": [["Engine", "1.2L (1,193 cc) D4 MPI VVT gasoline"], ["Max power / torque", "78 PS / 100 Nm"], ["Transmission", "5-speed manual or CVT"], ["Seating", "5"]]}, "xpander": {"name": "Xpander", "cat": "7-seater MPV", "blurb": "The family MPV built around Filipino life: seven seats, high ground clearance for flooded streets, and a cabin that handles provincial trips. Also available as the crossover-styled Xpander Cross.", "who": "growing families, carpool parents, and OFW families who want one car for school runs and weekend trips", "specs": [["Engine", "1.5L in-line 4 DOHC 16-valve MIVEC gasoline"], ["Max power / torque", "105 PS / 141 Nm"], ["Transmission", "5-speed manual or 4-speed automatic"], ["Seating", "7"]]}, "xforce": {"name": "Xforce", "cat": "Compact SUV", "blurb": "A compact SUV with bold styling and a raised driving position, sized for city streets but ready for out-of-town weekends.", "who": "young families and professionals moving up from a sedan or hatchback", "specs": [["Engine", "1.5L gasoline"], ["Transmission", "CVT"], ["Drivetrain", "2WD"]]}, "destinator": {"name": "Destinator", "cat": "7-seater SUV", "blurb": "Mitsubishi's newest 7-seat SUV, with a turbocharged 1.5L engine and a roomy, tech-forward cabin.", "who": "families stepping up from an MPV who want more power, comfort and safety tech", "specs": [["Engine", "1.5L turbocharged gasoline (4B40), Euro 4"], ["Max power / torque", "163 PS / 250 Nm"], ["Transmission", "CVT"], ["Seating", "7"]]}, "outlander-phev": {"name": "Outlander PHEV", "cat": "Plug-in hybrid SUV", "blurb": "Mitsubishi's plug-in hybrid SUV: drive on electricity for everyday trips and let the gasoline engine take over for long ones.", "who": "buyers who want electrified driving without range worries", "specs": [["Powertrain", "2.4L gasoline plug-in hybrid"], ["Drivetrain", "AWD"]]}, "montero-sport": {"name": "Montero Sport", "cat": "7-seater diesel SUV", "blurb": "The full-size diesel SUV, including the Black Series. Built on a ladder frame for long drives, rough roads and heavy loads.", "who": "executives, large families and anyone who drives far from the city often", "specs": [["Engine", "2.4L (2,442 cc) 4N15 MIVEC intercooled turbo diesel, Euro 4"], ["Max power / torque", "181 PS / 430 Nm"], ["Transmission", "6-speed manual or 8-speed automatic"], ["Seating", "7"]]}, "triton": {"name": "Triton", "cat": "Pickup", "blurb": "A tough diesel pickup that works hard on weekdays and still feels comfortable for the family on weekends.", "who": "contractors, farm and resort owners, and anyone who needs a cargo bed", "specs": [["Engine", "2.4L 4N16 intercooled turbo diesel"], ["Transmission", "6-speed manual or automatic (by variant)"], ["Drivetrain", "2WD or 4WD (by variant)"]]}, "l300": {"name": "L300", "cat": "Commercial", "blurb": "The workhorse of Philippine small businesses, available as a cab and chassis for custom bodies or as a ready-to-work dual-AC unit.", "who": "business owners in delivery, hauling, catering, hardware and retail", "specs": [["Engine", "2.2L 16-valve DOHC (4N14) turbo-intercooled diesel, Euro 4"], ["Transmission", "5-speed manual"], ["Fuel", "Diesel"]]}, "versa-van": {"name": "Versa Van", "cat": "15-seater diesel van", "blurb": "A full-size diesel van for shuttle services, company transport and big families who travel together.", "who": "shuttle and tour operators, companies and large families", "specs": [["Engine", "2.5L (2,488 cc) DOHC 16-valve VGS turbo diesel"], ["Max power / torque", "129 PS / 356 Nm"], ["Transmission", "5-speed manual"], ["Drivetrain", "2WD"], ["Seating", "15 (including driver)"], ["Colors", "Silver Metallic, White Solid"]]}}, "office_note": "Message me before you visit so I can have your preferred unit ready for viewing or a test drive.", "phone_display": "0954 291 1201", "phone_e164": "+639542911201", "promo": {"year": 2026, "month": 11, "updated": "2026-11-04"}, "promo_labels": {"lowest_dp": "Lowest DP", "lowest_dp_tl": "Pinakamababang DP", "lowest_monthly": "Lowest Monthly", "lowest_monthly_tl": "Pinakamababang monthly"}, "service_area": "Serving San Jose del Monte (SJDM), Bulacan and Quezon City. Message or call for showroom visits and directions."}, "models": [{"slug": "mirage", "name": "Mirage", "cat": "Hatchback", "blurb": "A compact five-door hatchback with a 1.2L MIVEC engine and a 4.6-meter turning radius, made for narrow streets, tight parking and an easy first-car budget.", "who": "first-time owners, solo commuters and young professionals who mostly drive in the city", "specs": [["Engine", "1.2L (1,193 cc) 3-cylinder DOHC MIVEC gasoline (3A92), Euro 4"], ["Max power / torque", "77.52 PS / 100 Nm"], ["Transmission", "5-speed manual or INVECS-III CVT"], ["Minimum turning radius", "4.6 m"], ["Fuel tank", "35 L"], ["Seating", "5"]]}, {"slug": "mirage-g4", "name": "Mirage G4", "cat": "Sedan", "blurb": "A compact, fuel-sipping sedan that is easy to park around SJDM and Metro Manila and gentle on a first-car budget.", "who": "first-time buyers, daily commuters and young professionals", "specs": [["Engine", "1.2L (1,193 cc) D4 MPI VVT gasoline"], ["Max power / torque", "78 PS / 100 Nm"], ["Transmission", "5-speed manual or CVT"], ["Seating", "5"]]}, {"slug": "xpander", "name": "Xpander", "cat": "7-seater MPV", "blurb": "The family MPV built around Filipino life: seven seats, high ground clearance for flooded streets, and a cabin that handles provincial trips. Also available as the crossover-styled Xpander Cross.", "who": "growing families, carpool parents, and OFW families who want one car for school runs and weekend trips", "specs": [["Engine", "1.5L in-line 4 DOHC 16-valve MIVEC gasoline"], ["Max power / torque", "105 PS / 141 Nm"], ["Transmission", "5-speed manual or 4-speed automatic"], ["Seating", "7"]]}, {"slug": "xforce", "name": "Xforce", "cat": "Compact SUV", "blurb": "A compact SUV with bold styling and a raised driving position, sized for city streets but ready for out-of-town weekends.", "who": "young families and professionals moving up from a sedan or hatchback", "specs": [["Engine", "1.5L gasoline"], ["Transmission", "CVT"], ["Drivetrain", "2WD"]]}, {"slug": "destinator", "name": "Destinator", "cat": "7-seater SUV", "blurb": "Mitsubishi's newest 7-seat SUV, with a turbocharged 1.5L engine and a roomy, tech-forward cabin.", "who": "families stepping up from an MPV who want more power, comfort and safety tech", "specs": [["Engine", "1.5L turbocharged gasoline (4B40), Euro 4"], ["Max power / torque", "163 PS / 250 Nm"], ["Transmission", "CVT"], ["Seating", "7"]]}, {"slug": "outlander-phev", "name": "Outlander PHEV", "cat": "Plug-in hybrid SUV", "blurb": "Mitsubishi's plug-in hybrid SUV: drive on electricity for everyday trips and let the gasoline engine take over for long ones.", "who": "buyers who want electrified driving without range worries", "specs": [["Powertrain", "2.4L gasoline plug-in hybrid"], ["Drivetrain", "AWD"]]}, {"slug": "montero-sport", "name": "Montero Sport", "cat": "7-seater diesel SUV", "blurb": "The full-size diesel SUV, including the Black Series. Built on a ladder frame for long drives, rough roads and heavy loads.", "who": "executives, large families and anyone who drives far from the city often", "specs": [["Engine", "2.4L (2,442 cc) 4N15 MIVEC intercooled turbo diesel, Euro 4"], ["Max power / torque", "181 PS / 430 Nm"], ["Transmission", "6-speed manual or 8-speed automatic"], ["Seating", "7"]]}, {"slug": "triton", "name": "Triton", "cat": "Pickup", "blurb": "A tough diesel pickup that works hard on weekdays and still feels comfortable for the family on weekends.", "who": "contractors, farm and resort owners, and anyone who needs a cargo bed", "specs": [["Engine", "2.4L 4N16 intercooled turbo diesel"], ["Transmission", "6-speed manual or automatic (by variant)"], ["Drivetrain", "2WD or 4WD (by variant)"]]}, {"slug": "l300", "name": "L300", "cat": "Commercial", "blurb": "The workhorse of Philippine small businesses, available as a cab and chassis for custom bodies or as a ready-to-work dual-AC unit.", "who": "business owners in delivery, hauling, catering, hardware and retail", "specs": [["Engine", "2.2L 16-valve DOHC (4N14) turbo-intercooled diesel, Euro 4"], ["Transmission", "5-speed manual"], ["Fuel", "Diesel"]]}, {"slug": "versa-van", "name": "Versa Van", "cat": "15-seater diesel van", "blurb": "A full-size diesel van for shuttle services, company transport and big families who travel together.", "who": "shuttle and tour operators, companies and large families", "specs": [["Engine", "2.5L (2,488 cc) DOHC 16-valve VGS turbo diesel"], ["Max power / torque", "129 PS / 356 Nm"], ["Transmission", "5-speed manual"], ["Drivetrain", "2WD"], ["Seating", "15 (including driver)"], ["Colors", "Silver Metallic, White Solid"]]}], "optionAB": [{"a_dp": 18000, "a_mo": 14833, "b_dp": 108000, "b_mo": 14079, "family": "Mirage Hatchback", "flags": "", "fuel": null, "srp": 720000, "unit": "Mirage GLX 1.2G MT"}, {"a_dp": 23000, "a_mo": 16090, "b_dp": 118000, "b_mo": 14079, "family": "Mirage Hatchback", "flags": "", "fuel": null, "srp": 781000, "unit": "Mirage GLX 1.2G CVT"}, {"a_dp": 3000, "a_mo": 16337, "a_old": [58000, 15316], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 93000, "b_mo": 14295, "family": "Mirage G4", "flags": "20% promo DP ₱13,000 ≤ ₱13K → Option A uses 25% MMFP tier", "fuel": 20000, "srp": 793000, "unit": "Mirage G4 GLX 1.2G M/T"}, {"a_dp": 3000, "a_mo": 17326, "a_old": [33000, 16243], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 73000, "b_mo": 15160, "family": "Mirage G4", "flags": "20% promo DP ₱3,000 ≤ ₱13K → Option A uses 25% MMFP tier", "fuel": 20000, "srp": 841000, "unit": "Mirage G4 GLX 1.2G CVT"}, {"a_dp": 3000, "a_mo": 19304, "a_old": [53000, 18097], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 98000, "b_mo": 16891, "family": "Mirage G4", "flags": "20% promo DP ₱3,000 ≤ ₱13K → Option A uses 25% MMFP tier", "fuel": 20000, "srp": 937000, "unit": "Mirage G4 GLS 1.2G CVT"}, {"a_dp": 23000, "a_mo": 22641, "a_old": [33000, 23284], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 148000, "b_mo": 19811, "family": "Xpander", "flags": "", "fuel": 80000, "srp": 1099000, "unit": "Xpander GLX 1.5G 2WD M/T"}, {"a_dp": 28000, "a_mo": 23877, "a_old": [38000, 24555], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 158000, "b_mo": 20892, "family": "Xpander", "flags": "", "fuel": 80000, "srp": 1159000, "unit": "Xpander GLX 1.5G 2WD A/T"}, {"a_dp": 18000, "a_mo": 25938, "a_old": [23000, 26674], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 158000, "b_mo": 22695, "family": "Xpander", "flags": "", "fuel": 80000, "srp": 1259000, "unit": "Xpander GLS 1.5G 2WD A/T"}, {"a_dp": 13000, "a_mo": 26247, "a_old": [23000, 26992], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row ; DP from base variant Xpander GLS 1.5G 2WD A/T", "b_dp": 158000, "b_mo": 22965, "family": "Xpander", "flags": "color variant, SRP differs", "fuel": 80000, "srp": 1274000, "unit": "Xpander GLS 1.5G 2WD A/T (Quartz White Pearl)"}, {"a_dp": 8000, "a_mo": 28389, "a_old": [93000, 26614], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 163000, "b_mo": 24841, "family": "Xpander", "flags": "20% promo DP ₱13,000 ≤ ₱13K → Option A uses 25% MMFP tier", "fuel": 80000, "srp": 1378000, "unit": "Xpander Cross 1.5G 2WD A/T (Two-Tone)"}, {"a_dp": 8000, "a_mo": 28698, "a_old": [93000, 26904], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row ; DP from base variant Xpander Cross 1.5G 2WD A/T (Two-Tone)", "b_dp": 163000, "b_mo": 25111, "family": "Xpander", "flags": "color variant, SRP differs; 20% promo DP ₱8,000 ≤ ₱13K → Option A uses 25% MMFP tier", "fuel": 80000, "srp": 1393000, "unit": "Xpander Cross 1.5G 2WD A/T (Two-Tone, Quartz White Pearl)"}, {"a_dp": 28000, "a_mo": 23053, "a_old": [63000, 23708], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 153000, "b_mo": 20171, "family": "Xforce", "flags": "", "fuel": 20000, "srp": 1119000, "unit": "XFORCE GLX 1.5G 2WD CVT"}, {"a_dp": 23000, "a_mo": 23362, "a_old": [58000, 24026], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row ; DP from base variant XFORCE GLX 1.5G 2WD CVT", "b_dp": 153000, "b_mo": 20442, "family": "Xforce", "flags": "color variant, SRP differs", "fuel": 20000, "srp": 1134000, "unit": "XFORCE GLX 1.5G 2WD CVT (Quartz White Pearl)"}, {"a_dp": 43000, "a_mo": 26762, "a_old": [73000, 27521], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 188000, "b_mo": 23416, "family": "Xforce", "flags": "", "fuel": 20000, "srp": 1299000, "unit": "XFORCE GLS 1.5G 2WD CVT (Monotone)"}, {"a_dp": 43000, "a_mo": 26968, "a_old": [78000, 27733], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 193000, "b_mo": 23597, "family": "Xforce", "flags": "", "fuel": 20000, "srp": 1309000, "unit": "XFORCE GLS 1.5G 2WD CVT (Two-Tone)"}, {"a_dp": 38000, "a_mo": 27277, "a_old": [73000, 28051], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row ; DP from base variant XFORCE GLS 1.5G 2WD CVT (Two-Tone)", "b_dp": 188000, "b_mo": 23867, "family": "Xforce", "flags": "color variant, SRP differs", "fuel": 20000, "srp": 1324000, "unit": "XFORCE GLS 1.5G 2WD CVT (Two-Tone, Quartz White Pearl)"}, {"a_dp": 68000, "a_mo": 34219, "a_old": [103000, 35191], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 258000, "b_mo": 29941, "family": "Xforce", "flags": "", "fuel": 20000, "srp": 1661000, "unit": "XFORCE GT 1.5G 2WD CVT"}, {"a_dp": 68000, "a_mo": 34528, "a_old": [103000, 35509], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row ; DP from base variant XFORCE GT 1.5G 2WD CVT", "b_dp": 258000, "b_mo": 30212, "family": "Xforce", "flags": "color variant, SRP differs", "fuel": 20000, "srp": 1676000, "unit": "XFORCE GT 1.5G 2WD CVT (Quartz White Pearl)"}, {"a_dp": 23000, "a_mo": 28616, "a_old": [33000, 29428], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 183000, "b_mo": 25038, "family": "Destinator", "flags": "", "fuel": null, "srp": 1389000, "unit": "Destinator GLX 1.5G Turbo 2WD CVT"}, {"a_dp": 18000, "a_mo": 28925, "a_old": [33000, 29746], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row ; DP from base variant Destinator GLX 1.5G Turbo 2WD CVT", "b_dp": 183000, "b_mo": 25309, "family": "Destinator", "flags": "color variant, SRP differs", "fuel": null, "srp": 1404000, "unit": "Destinator GLX 1.5G Turbo 2WD CVT (Quartz White Pearl)"}, {"a_dp": 68000, "a_mo": 32942, "a_old": [78000, 33877], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 248000, "b_mo": 28824, "family": "Destinator", "flags": "", "fuel": 20000, "srp": 1599000, "unit": "Destinator GLS 1.5G Turbo 2WD CVT"}, {"a_dp": 63000, "a_mo": 33251, "a_old": [78000, 34195], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row ; DP from base variant Destinator GLS 1.5G Turbo 2WD CVT", "b_dp": 248000, "b_mo": 29094, "family": "Destinator", "flags": "color variant, SRP differs", "fuel": 20000, "srp": 1614000, "unit": "Destinator GLS 1.5G Turbo 2WD CVT (Quartz White Pearl)"}, {"a_dp": 3000, "a_mo": 39740, "a_old": [123000, 37256], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 223000, "b_mo": 34772, "family": "Destinator", "flags": "20% promo DP ₱13,000 ≤ ₱13K → Option A uses 25% MMFP tier", "fuel": 80000, "srp": 1929000, "unit": "Destinator GT 1.5G Turbo 2WD CVT (Monotone)"}, {"a_dp": 0, "a_mo": 39946, "a_old": [128000, 37449], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 223000, "b_mo": 34953, "family": "Destinator", "flags": "20% promo DP ₱13,000 ≤ ₱13K → Option A uses 25% MMFP tier", "fuel": 80000, "srp": 1939000, "unit": "Destinator GT 1.5G Turbo 2WD CVT (Two-Tone)"}, {"a_dp": 0, "a_mo": 40256, "a_old": [123000, 37739], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row ; DP from base variant Destinator GT 1.5G Turbo 2WD CVT (Two-Tone)", "b_dp": 223000, "b_mo": 35223, "family": "Destinator", "flags": "color variant, SRP differs; 20% promo DP ₱8,000 ≤ ₱13K → Option A uses 25% MMFP tier", "fuel": 80000, "srp": 1954000, "unit": "Destinator GT 1.5G Turbo 2WD CVT (Two-Tone) (Quartz White"}, {"a_dp": 93000, "a_mo": 27371, "a_old": [138000, 26822], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 288000, "b_mo": 22821, "family": "Triton", "flags": "", "fuel": null, "srp": 1266000, "unit": "Triton GL 2.4D 2WD M/T"}, {"a_dp": 0, "a_mo": 29799, "a_old": [23000, 30297], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 193000, "b_mo": 25777, "family": "Triton", "flags": "", "fuel": null, "srp": 1430000, "unit": "Triton GX 2.4D 2WD A/T"}, {"a_dp": 0, "a_mo": 30063, "a_old": [23000, 30615], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row ; DP from base variant Triton GX 2.4D 2WD A/T", "b_dp": 193000, "b_mo": 26048, "family": "Triton", "flags": "color variant, SRP differs", "fuel": null, "srp": 1445000, "unit": "Triton GX 2.4D 2WD A/T (White Diamond)"}, {"a_dp": 43000, "a_mo": 35205, "a_old": [103000, 34937], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 293000, "b_mo": 29725, "family": "Triton", "flags": "", "fuel": null, "srp": 1649000, "unit": "Triton GLX 2.4D 2WD M/T"}, {"a_dp": 43000, "a_mo": 35466, "a_old": [98000, 35255], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row ; DP from base variant Triton GLX 2.4D 2WD M/T", "b_dp": 293000, "b_mo": 29996, "family": "Triton", "flags": "color variant, SRP differs", "fuel": null, "srp": 1664000, "unit": "Triton GLX 2.4D 2WD M/T (White Diamond)"}, {"a_dp": 3000, "a_mo": 36675, "a_old": [58000, 36759], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 258000, "b_mo": 31275, "family": "Triton", "flags": "", "fuel": null, "srp": 1735000, "unit": "Triton GLX 2.4D 2WD A/T"}, {"a_dp": 3000, "a_mo": 36938, "a_old": [53000, 37077], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row ; DP from base variant Triton GLX 2.4D 2WD A/T", "b_dp": 258000, "b_mo": 31546, "family": "Triton", "flags": "color variant, SRP differs", "fuel": null, "srp": 1750000, "unit": "Triton GLX 2.4D 2WD A/T (White Diamond)"}, {"a_dp": 3000, "a_mo": 41076, "a_old": [128000, 38608], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 248000, "b_mo": 36034, "family": "Triton", "flags": "20% promo DP ₱13,000 ≤ ₱13K → Option A uses 25% MMFP tier", "fuel": null, "srp": 1999000, "unit": "Triton GLS 2.4D 2WD A/T"}, {"a_dp": 3000, "a_mo": 41342, "a_old": [128000, 38898], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row ; DP from base variant Triton GLS 2.4D 2WD A/T", "b_dp": 248000, "b_mo": 36305, "family": "Triton", "flags": "color variant, SRP differs; 20% promo DP ₱8,000 ≤ ₱13K → Option A uses 25% MMFP tier", "fuel": null, "srp": 2014000, "unit": "Triton GLS 2.4D 2WD A/T (White Diamond)"}, {"a_dp": 98000, "a_mo": 27836, "a_old": [138000, 27373], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 293000, "b_mo": 23290, "family": "Triton", "flags": "", "fuel": null, "srp": 1292000, "unit": "Triton GL 2.4D 4WD M/T"}, {"a_dp": 88000, "a_mo": 41751, "a_old": [153000, 41293], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 383000, "b_mo": 35133, "family": "Triton", "flags": "", "fuel": null, "srp": 1949000, "unit": "Triton GLX 2.4D 4WD M/T"}, {"a_dp": 88000, "a_mo": 41876, "a_old": [148000, 41611], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row ; DP from base variant Triton GLX 2.4D 4WD M/T", "b_dp": 378000, "b_mo": 35403, "family": "Triton", "flags": "color variant, SRP differs", "fuel": null, "srp": 1964000, "unit": "Triton GLX 2.4D 4WD M/T (White Diamond)"}, {"a_dp": 0, "a_mo": 48438, "a_old": [148000, 45561], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 288000, "b_mo": 42524, "family": "Triton", "flags": "20% promo DP ₱13,000 ≤ ₱13K → Option A uses 25% MMFP tier", "fuel": null, "srp": 2359000, "unit": "Triton Athlete 2.4D 4WD A/T"}, {"a_dp": 0, "a_mo": 48702, "a_old": [148000, 45851], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row ; DP from base variant Triton Athlete 2.4D 4WD A/T", "b_dp": 288000, "b_mo": 42794, "family": "Triton", "flags": "color variant, SRP differs; 20% promo DP ₱8,000 ≤ ₱13K → Option A uses 25% MMFP tier", "fuel": null, "srp": 2374000, "unit": "Triton Athlete 2.4D 4WD A/T (White Diamond)"}, {"a_dp": 0, "a_mo": 30284, "a_old": [80000, 28265], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from data.py Zero DP monthly (B row inconsistent, CONFIRM)", "b_dp": 80000, "b_mo": 28265, "family": "Montero Sport", "flags": "20% promo DP ₱0 ≤ ₱13K → Option A uses 30% MMFP tier; Option A = Option B (no lower tier >₱13K)", "fuel": null, "srp": 1568000, "unit": "Montero Sport GLX 2.4D 2WD M/T"}, {"a_dp": 0, "a_mo": 30574, "a_old": [80000, 28535], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from data.py Zero DP monthly (B row inconsistent, CONFIRM) ; DP from base variant Montero Sport GLX 2.4D 2WD M/T", "b_dp": 80000, "b_mo": 28535, "family": "Montero Sport", "flags": "color variant, SRP differs; 20% promo DP ₱0 ≤ ₱13K → Option A uses 30% MMFP tier; Option A = Option B (no lower tier >₱13K)", "fuel": null, "srp": 1583000, "unit": "Montero Sport GLX 2.4D 2WD M/T (White Diamond)"}, {"a_dp": 28000, "a_mo": 40997, "a_old": [93000, 40827], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 318000, "b_mo": 34736, "family": "Montero Sport", "flags": "", "fuel": null, "srp": 1927000, "unit": "Montero Sport GLS 2.4D 2WD A/T"}, {"a_dp": 28000, "a_mo": 41386, "a_old": [93000, 41145], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row ; DP from base variant Montero Sport GLS 2.4D 2WD A/T", "b_dp": 323000, "b_mo": 35007, "family": "Montero Sport", "flags": "color variant, SRP differs", "fuel": null, "srp": 1942000, "unit": "Montero Sport GLS 2.4D 2WD A/T (White Diamond)"}, {"a_dp": 88000, "a_mo": 46829, "a_old": [158000, 46399], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 418000, "b_mo": 39477, "family": "Montero Sport", "flags": "", "fuel": null, "srp": 2190000, "unit": "Montero Sport Black Series 2.4D 2WD A/T"}, {"a_dp": 88000, "a_mo": 46957, "a_old": [158000, 46717], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row ; DP from base variant Montero Sport Black Series 2.4D 2WD A/T", "b_dp": 413000, "b_mo": 39748, "family": "Montero Sport", "flags": "color variant, SRP differs", "fuel": null, "srp": 2205000, "unit": "Montero Sport Black Series 2.4D 2WD A/T (White Diamond)"}, {"a_dp": 133000, "a_mo": 53931, "a_old": [208000, 53602], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 503000, "b_mo": 45606, "family": "Montero Sport", "flags": "", "fuel": null, "srp": 2530000, "unit": "Montero Sport Black Series 2.4D 4WD A/T"}, {"a_dp": 133000, "a_mo": 54190, "a_old": [203000, 53920], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row ; DP from base variant Montero Sport Black Series 2.4D 4WD A/T", "b_dp": 503000, "b_mo": 45877, "family": "Montero Sport", "flags": "color variant, SRP differs", "fuel": null, "srp": 2545000, "unit": "Montero Sport Black Series 2.4D 4WD A/T (White Diamond)"}, {"a_dp": 0, "a_mo": 17800, "a_old": [48000, 17564], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 133000, "b_mo": 14944, "family": "L300", "flags": "", "fuel": null, "srp": 829000, "unit": "L300 CAB & CHASIS 2.2D M/T"}, {"a_dp": 0, "a_mo": 21617, "a_old": [53000, 21441], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 158000, "b_mo": 18242, "family": "L300", "flags": "p1 promo DP matches PSB not MMFP (MMFP 20% = ₱48,000)", "fuel": null, "srp": 1012000, "unit": "L300 FB BODY WITH SINGLE AC 2.2D M/T"}, {"a_dp": 0, "a_mo": 22214, "a_old": [58000, 22013], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 163000, "b_mo": 18729, "family": "L300", "flags": "p1 promo DP matches PSB not MMFP (MMFP 20% = ₱53,000)", "fuel": 20000, "srp": 1039000, "unit": "L300 FB BODY WITHDUAL AC 2.2D M/T"}, {"a_dp": 38000, "a_mo": 36059, "a_old": [68000, 37055], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 253000, "b_mo": 31528, "family": "Versa Van", "flags": "p1 promo DP matches PSB not MMFP (MMFP 20% = ₱48,000)", "fuel": null, "srp": 1749000, "unit": "Versa Van GLX 2.5D 2WD M/T"}, {"a_dp": 38000, "a_mo": 36323, "a_old": [63000, 37373], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row ; DP from base variant Versa Van GLX 2.5D 2WD M/T", "b_dp": 253000, "b_mo": 31798, "family": "Versa Van", "flags": "color variant, SRP differs; p1 promo DP matches PSB not MMFP (MMFP 20% = ₱43,000)", "fuel": null, "srp": 1764000, "unit": "Versa Van GLX 2.5D 2WD M/T (White Diamond)"}, {"a_dp": 23000, "a_mo": 36397, "a_old": [53000, 37373], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 243000, "b_mo": 31798, "family": "Versa Van", "flags": "p1 promo DP matches PSB not MMFP (MMFP 20% = ₱33,000)", "fuel": null, "srp": 1764000, "unit": "Versa Van GLX 2.5D 2WD M/T (UPGRADED) 18 SEATER"}, {"a_dp": 128000, "a_mo": 59098, "a_old": [123000, 60340], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row", "b_dp": 433000, "b_mo": 51339, "family": "Outlander PHEV", "flags": "p1 promo DP matches PSB not MMFP (MMFP 20% = ₱93,000); Outlander sheet anomalies (negative/odd bank DPs; White p1 DP ₱0) — confirm with dealer", "fuel": null, "srp": 2848000, "unit": "OUTLANDER PHEV GT 2.4G AWD"}, {"a_dp": 118000, "a_mo": 59978, "a_old": [288000, 55295], "a_rule": "Richard 2026-10-30 lowest-DP list; A monthly = (SRP-A_DP) x factor / 60, factor from this unit's own Option B row ; DP from base variant OUTLANDER PHEV GT 2.4G AWD", "b_dp": 458000, "b_mo": 51609, "family": "Outlander PHEV", "flags": "color variant, SRP differs; 20% promo DP ₱0 ≤ ₱13K → Option A uses 25% MMFP tier; Outlander sheet anomalies (negative/odd bank DPs; White p1 DP ₱0) — confirm with dealer", "fuel": null, "srp": 2863000, "unit": "OUTLANDER PHEV GT 2.4G AWD (White)"}], "families": [{"family": "Mirage Hatchback", "slug": "mirage", "name": "Mirage"}, {"family": "Mirage G4", "slug": "mirage-g4", "name": "Mirage G4"}, {"family": "Xpander", "slug": "xpander", "name": "Xpander"}, {"family": "Xforce", "slug": "xforce", "name": "Xforce"}, {"family": "Destinator", "slug": "destinator", "name": "Destinator"}, {"family": "Triton", "slug": "triton", "name": "Triton"}, {"family": "Montero Sport", "slug": "montero-sport", "name": "Montero Sport"}, {"family": "L300", "slug": "l300", "name": "L300"}, {"family": "Versa Van", "slug": "versa-van", "name": "Versa Van"}, {"family": "Outlander PHEV", "slug": "outlander-phev", "name": "Outlander PHEV"}], "images": ["de_d34", "de_jh3", "de_p26", "de_u33", "de_w81", "de_x37", "de_x3n", "de_xd1", "homepage-intro-poster", "homepage-intro-poster-4x5", "l300_fb", "mg4gls_a66", "mg4gls_p19", "mg4gls_u17", "mg4glx_a66", "mg4glx_p19", "mg4glx_u17", "mir_glx_red", "mir_int", "ms_black", "ms_silver", "ms_white", "msbs_jh3", "msbs_x37", "msbs_x8w", "op_gt", "richard-300", "richard-600", "toa_docs", "tr_gl", "tr_gls", "tr_glx", "tr_gx_u28", "tr_lineup", "vv_cover", "vv_glx", "xc_green", "xc_orange", "xc_x3n", "xf_gls", "xf_glx", "xf_gt", "xh_cabin", "xh_cross", "xh_drive", "xh_hero", "xpgls_c31", "xpgls_red", "xpgls_u28", "xpgls_w81", "xpglx_graphite", "xpglx_u33", "xpglx_x37"], "articles_url": "/update/articles.json?v=9a5f76bf4c", "bases": [["tips", "Tips (/tips/…)"], ["guides", "Guides (/guides/…)"], ["blog", "Blog (/blog/…)"]]}</script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
 const DATA = JSON.parse(document.getElementById("data").textContent);
@@ -347,13 +494,16 @@ async function publish(){
 }
 
 function setTab(name){
-  const g=name==="guide";
-  $("tab_edit").hidden=g;
+  const g=name==="guide", ar=name==="art";
+  $("tab_edit").hidden=g||ar;
   $("tab_guide").hidden=!g;
-  $("foot").hidden=g;
-  $("tabbtn_edit").setAttribute("aria-selected", g?"false":"true");
+  $("tab_art").hidden=!ar;
+  $("foot").hidden=g||ar;
+  $("tabbtn_edit").setAttribute("aria-selected", (!g&&!ar)?"true":"false");
   $("tabbtn_guide").setAttribute("aria-selected", g?"true":"false");
+  $("tabbtn_art").setAttribute("aria-selected", ar?"true":"false");
   if(g){ try{ const k=$("publish_key").value||localStorage.getItem("mitsu_publish_key")||""; if(k&&!$("guide_key").value) $("guide_key").value=k; }catch(e){} }
+  if(ar) artLoad();
 }
 function gEl(tag, cls, text){ const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
 function gText(parent, text){
@@ -437,8 +587,391 @@ async function openGuide(){
     err.textContent=e.message||"Could not open the guide."; err.hidden=false;
   }finally{ btn.disabled=false; }
 }
+// ---------- Articles tab ----------
+const ART={loaded:false,list:[],drafts:{},cur:null,pending:{},heroData:"",htmlMode:false,slugTouched:false,busy:false};
+const ART_BASE_LABEL={tips:"Tips",guides:"Guides",blog:"Blog"};
+const ART_RESERVED=new Set(["/guides/ofw-car-buying-guide/","/blog/zero-down-payment-car-loan-requirements/"]);
+function artKey(){ try{ return ($("publish_key").value||localStorage.getItem("mitsu_publish_key")||"").trim(); }catch(e){ return ($("publish_key").value||"").trim(); } }
+function artName(base,slug){ return base+"--"+slug; }
+function artToday(){ return new Date(Date.now()+8*3600e3).toISOString().slice(0,10); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+async function artApi(route, body){
+  const key=artKey();
+  if(!googleTok) throw new Error("Sign in with Google first.");
+  if(!key){ $("art_keyrow").hidden=false; throw new Error("Enter your publish key first."); }
+  const res=await fetch(ENDPOINT+"/articles/"+route,{method:"POST",headers:{"Content-Type":"application/json","X-Publish-Key":key,"X-Google-Token":googleTok},body:JSON.stringify(body||{}),credentials:"include",cache:"no-store"});
+  let data={}; try{ data=await res.json(); }catch(e){}
+  if(res.status===401) throw new Error("The publish key or Google sign-in was not accepted.");
+  if(!res.ok) throw new Error(data.error||("Request failed ("+res.status+")"));
+  try{ localStorage.setItem("mitsu_publish_key", key); }catch(e){}
+  return data;
+}
+
+// --- client-side sanitizer: same allowlist as _src/articles.py (the build re-sanitizes everything) ---
+const S_ALLOWED=new Set("p h2 h3 h4 ul ol li b strong i em u s a img figure figcaption table thead tbody tfoot tr th td caption br hr blockquote div span code small sup sub".split(" "));
+const S_DROP=new Set("script style template noscript iframe object embed svg math textarea select head title frameset frame applet link meta base".split(" "));
+const S_RENAME={h1:"h2",h5:"h4",h6:"h4"};
+const S_ATTRS={a:["href","target","rel"],img:["src","alt","width","height","loading"],th:["colspan","rowspan","scope"],td:["colspan","rowspan"],ol:["start"]};
+const S_ADATA=new Set(["data-track","data-msgr","data-place","data-inquire","data-variant","data-model","data-cta"]);
+function sanitizeHtml(html, keepPending){
+  const src=new DOMParser().parseFromString(String(html||""),"text/html").body;
+  const doc=document.implementation.createHTMLDocument(""); const root=doc.createElement("div");
+  function walk(node,into){
+    node.childNodes.forEach(n=>{
+      if(n.nodeType===3){ into.appendChild(doc.createTextNode(n.nodeValue)); return; }
+      if(n.nodeType!==1) return;
+      let tag=n.tagName.toLowerCase(); tag=S_RENAME[tag]||tag;
+      if(S_DROP.has(tag)) return;
+      if(!S_ALLOWED.has(tag)){ walk(n,into); return; }
+      if(tag==="span"&&!n.getAttribute("class")){ walk(n,into); return; }
+      if(tag==="div"&&!n.getAttribute("class")) tag="p";
+      const el=doc.createElement(tag);
+      const cls=(n.getAttribute("class")||"").trim();
+      if(cls&&/^[A-Za-z0-9 _-]{1,80}$/.test(cls)) el.setAttribute("class",cls);
+      (S_ATTRS[tag]||[]).forEach(k=>{
+        let v=n.getAttribute(k); if(v==null) return; v=v.trim();
+        if(k==="href"&&!(/^(?:\/(?!\/)|#|https?:\/\/|mailto:|tel:)/i.test(v))||/[\x00-\x1f]/.test(v)) return;
+        if(k==="src") return;
+        if(k==="target"&&v!=="_blank") return;
+        if(k==="rel"){ v=v.split(/\s+/).filter(x=>["noopener","noreferrer","nofollow","sponsored"].includes(x)).join(" "); if(!v) return; }
+        if(["width","height","colspan","rowspan","start"].includes(k)&&!/^\d{1,4}$/.test(v)) return;
+        if(k==="loading"&&!["lazy","eager"].includes(v)) return;
+        if(k==="scope"&&!["row","col"].includes(v)) return;
+        el.setAttribute(k,v);
+      });
+      if(tag==="a"){ for(const at of Array.from(n.attributes)){ if(S_ADATA.has(at.name)&&/^[A-Za-z0-9 _.:\/-]{0,80}$/.test(at.value)) el.setAttribute(at.name,at.value); } if(el.getAttribute("target")&&!el.getAttribute("rel")) el.setAttribute("rel","noopener"); }
+      if(tag==="img"){
+        const s=(n.getAttribute("src")||"").trim(), up=n.getAttribute("data-up")||"";
+        if(keepPending&&up&&/^data:image\/(?:webp|jpeg|png);base64,/.test(s)&&/^[a-z0-9-]+\.(?:webp|jpg|png)$/.test(up)){ el.setAttribute("src",s); el.setAttribute("data-up",up); }
+        else if(/^\/assets\/img\/(?!.*\.\.)[A-Za-z0-9_\/.-]+\.(?:webp|jpe?g|png)$/.test(s)) el.setAttribute("src",s);
+        else return;
+        if(!el.getAttribute("loading")) el.setAttribute("loading","lazy");
+      }
+      into.appendChild(el); walk(n,el);
+    });
+  }
+  walk(src,root);
+  root.querySelectorAll("p").forEach(p=>{ if(!p.textContent.replace(/\u00a0/g," ").trim()&&!p.querySelector("img")) p.remove(); });
+  return root.innerHTML.trim();
+}
+function upStem(name){ return name.replace(/\.(?:webp|jpg|png)$/,""); }
+function upPath(name){ return "/assets/img/uploads/"+upStem(name)+".webp"; }
+// Editor HTML (pending photos as data: URLs) -> stored HTML (repo paths)
+function finalBody(){
+  const html=ART.htmlMode?displayBody($("a_html").value):$("a_body").innerHTML;
+  const box=document.createElement("div"); box.innerHTML=sanitizeHtml(html,true);
+  box.querySelectorAll("img[data-up]").forEach(im=>{ im.setAttribute("src",upPath(im.getAttribute("data-up"))); im.removeAttribute("data-up"); });
+  return sanitizeHtml(box.innerHTML,false);
+}
+// Stored HTML -> editor HTML (show photos uploaded in this session from memory, they are not on the website yet)
+function displayBody(html){
+  const box=document.createElement("div"); box.innerHTML=sanitizeHtml(html,true);
+  box.querySelectorAll("img").forEach(im=>{
+    const m=/^\/assets\/img\/uploads\/([a-z0-9-]+)\.webp$/.exec(im.getAttribute("src")||"");
+    if(m){ const name=Object.keys(ART.pending).find(k=>upStem(k)===m[1]); if(name){ im.setAttribute("src",ART.pending[name]); im.setAttribute("data-up",name); } }
+  });
+  return box.innerHTML;
+}
+function norm(h){ return sanitizeHtml(h,false).replace(/\s+/g," ").trim(); }
+
+// --- photos: resize in the browser (max 1600 px), WebP when the browser can, else JPG ---
+function readPhoto(file){
+  return new Promise((resolve,reject)=>{
+    if(!file||!/^image\/(jpeg|png|webp)$/.test(file.type)){ reject(new Error("Pick a JPG, PNG or WebP photo.")); return; }
+    if(file.size>25*1024*1024){ reject(new Error("That photo is too large (over 25 MB).")); return; }
+    const url=URL.createObjectURL(file), im=new Image();
+    im.onload=()=>{
+      const sc=Math.min(1,1600/im.naturalWidth), w=Math.round(im.naturalWidth*sc), h=Math.round(im.naturalHeight*sc);
+      const c=document.createElement("canvas"); c.width=w; c.height=h; const g=c.getContext("2d");
+      g.fillStyle="#fff"; g.fillRect(0,0,w,h); g.drawImage(im,0,0,w,h); URL.revokeObjectURL(url);
+      let data=c.toDataURL("image/webp",0.84), ext="webp";
+      if(!/^data:image\/webp/.test(data)){ data=c.toDataURL("image/jpeg",0.85); ext="jpg"; }
+      if(data.length>6.5*1024*1024){ reject(new Error("That photo is still too large after resizing.")); return; }
+      const base=(($("a_slug").value||"article").replace(/[^a-z0-9-]/g,"").slice(0,48)||"article");
+      const name=base+"-"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)+"."+ext;
+      ART.pending[name]=data; resolve({name,data,w,h});
+    };
+    im.onerror=()=>{ URL.revokeObjectURL(url); reject(new Error("Could not read that photo.")); };
+    im.src=url;
+  });
+}
+
+// --- list ---
+async function artLoad(){
+  if(ART.loaded) return; ART.loaded=true;
+  try{
+    const r=await fetch(DATA.articles_url,{cache:"no-store"});
+    ART.list=(await r.json()).articles||[];
+  }catch(e){ $("art_err").textContent="Could not load the article list. Refresh the page."; $("art_err").hidden=false; }
+  renderArtList();
+  artLoadDrafts();
+}
+async function artLoadDrafts(){
+  if(!artKey()){ $("art_keyrow").hidden=false; return; }
+  try{
+    const d=await artApi("drafts",{});
+    ART.drafts={}; (d.drafts||[]).forEach(x=>{ const a=x.article||{}; if(a.base&&a.slug) ART.drafts[artName(a.base,a.slug)]=a; });
+    $("art_keyrow").hidden=true; $("art_err").hidden=true;
+  }catch(e){ $("art_err").textContent="Drafts: "+e.message; $("art_err").hidden=false; }
+  renderArtList();
+}
+function artRows(){
+  const rows=ART.list.map(a=>({a,draft:ART.drafts[artName(a.base,a.slug)]||null}));
+  const known=new Set(ART.list.map(a=>artName(a.base,a.slug)));
+  Object.keys(ART.drafts).forEach(k=>{ if(!known.has(k)){ const d=ART.drafts[k]; rows.unshift({a:{base:d.base,slug:d.slug,url:"/"+d.base+"/"+d.slug+"/",title:d.title||"(untitled draft)",img:d.img||"",date:d.date||"",store:"",unpublished:true},draft:d}); } });
+  return rows;
+}
+function renderArtList(){
+  const q=($("art_q").value||"").toLowerCase().trim(), f=$("art_filter").value;
+  const rows=artRows().filter(r=>{
+    const a=r.draft&&r.a.unpublished?r.draft:r.a;
+    if(q&&!((r.draft&&r.draft.title||a.title||"")+" "+r.a.url).toLowerCase().includes(q)) return false;
+    if(f==="draft") return !!r.draft;
+    if(f==="new") return r.a.store==="new"||(r.a.unpublished&&r.draft&&r.draft.kind==="new");
+    if(f==="edited") return r.a.store==="override";
+    return true;
+  });
+  rows.sort((x,y)=>(!!y.draft-!!x.draft)||String(y.a.date).localeCompare(String(x.a.date)));
+  const ul=$("art_list"); ul.textContent="";
+  rows.forEach(r=>{
+    const li=document.createElement("li"); li.tabIndex=0; li.setAttribute("role","button");
+    const img=r.draft&&r.draft.img||r.a.img;
+    li.innerHTML=`<img alt="" loading="lazy" src="${img?"/assets/img/"+esc(img)+".webp":""}"><div class="m"><p class="t">${esc(r.draft&&r.draft.title||r.a.title)}</p><p class="u">${r.draft?'<span class="badge dr">Draft</span>':""}${r.a.unpublished?'<span class="badge lk">Not published</span>':""}${r.a.store==="new"?'<span class="badge nw">Written here</span>':""}${r.a.store==="override"?'<span class="badge ed">Edited here</span>':""}${esc(r.a.url)} · ${esc(r.a.date||"")}</p></div>`;
+    li.onclick=()=>openArticle(r.a,r.draft); li.onkeydown=ev=>{ if(ev.key==="Enter") openArticle(r.a,r.draft); };
+    ul.appendChild(li);
+  });
+  const nd=Object.keys(ART.drafts).length;
+  $("art_count").textContent=rows.length+" of "+artRows().length+" articles"+(nd?" · "+nd+" draft"+(nd===1?"":"s")+" (not on the website)":"")+". Tap one to edit, or start a new article.";
+}
+
+// --- editor ---
+function artFill(o){
+  $("a_title").value=o.title||""; $("a_seo").value=o.seo||""; $("a_desc").value=o.desc||"";
+  $("a_base").value=o.base; $("a_slug").value=o.slug||""; $("a_date").value=o.date||artToday(); $("a_alt").value=o.alt||"";
+  ART.heroKey=o.img||""; ART.heroData="";
+  ART.htmlMode=false; $("a_html").hidden=true; $("a_body").hidden=false; $("a_tb").querySelector('[data-cmd=html]').classList.remove("on");
+  $("a_body").innerHTML=displayBody(o.body||"");
+}
+async function openArticle(a,draft){
+  const isNew=!a||a.unpublished&&(!draft||draft.kind==="new")||a.store==="new";
+  const kind=(a&&a.store!=="new"&&!a.unpublished)?"override":"new";
+  ART.cur={kind,orig:a&&!a.unpublished?a:null,draft:draft||null,published:!!(a&&!a.unpublished),pubOv:null,lock:(a&&a.lock)||"",origSlug:(draft&&draft.slug)||(a&&a.slug)||""};
+  ART.pending={}; ART.slugTouched=!!(a&&a.slug);
+  const base=Object.assign({base:"tips",slug:"",title:"",seo:"",desc:"",img:"",alt:"",body:"",date:artToday()}, a&&!a.unpublished?a:{}, draft||{});
+  if(!a){ base.body="<h2>Section heading</h2><p>Start writing here…</p>"; }
+  artFill(base);
+  $("art_list_view").hidden=true; $("art_edit_view").hidden=false; window.scrollTo(0,0);
+  artLockFields(); artRefresh();
+  if(kind==="override"&&a.store==="override"){
+    try{ const g=await artApi("get",{path:"_src/articles/"+artName(a.base,a.slug)+".json"}); ART.cur.pubOv=g.article||null; }catch(e){ toast("Could not load the saved edit: "+e.message); }
+  }
+}
+function artLockFields(){
+  const c=ART.cur, existing=c.kind==="override"||c.published;
+  $("a_slug").disabled=existing; $("a_base").disabled=existing; $("a_date").disabled=c.kind==="override";
+  $("a_slug_hint").textContent=existing?"Locked: this page is already live, so its address stays the same to protect its Google ranking.":"Set it once. It becomes locked after the article is published.";
+  const lk=!!c.lock; $("a_body").contentEditable=lk?"false":"true"; $("a_tb").style.display=lk?"none":"";
+  $("a_lock").hidden=!lk; $("a_lock").textContent=c.lock;
+  $("a_discard").hidden=!c.draft; $("a_unpub").hidden=!c.published||!(c.kind==="new"||(c.orig&&c.orig.store==="override"));
+  $("a_unpub").textContent=c.kind==="override"?"Undo my edits (restore original)":"Unpublish";
+  $("art_badges").innerHTML=(c.draft?'<span class="badge dr">Draft saved, not public</span>':"")+(c.published?'<span class="badge ed">Live</span>':'<span class="badge lk">Not published yet</span>')+(c.kind==="override"?'<span class="badge lk">Existing article</span>':'<span class="badge nw">Written here</span>');
+}
+function slugify(t){ return String(t||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/&/g," and ").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,80).replace(/-+$/,""); }
+function heroSrc(){ return ART.heroData||(ART.heroKey?"/assets/img/"+ART.heroKey+".webp":""); }
+function artCollect(){
+  return {base:$("a_base").value,slug:$("a_slug").value.trim(),title:$("a_title").value.trim(),seo:$("a_seo").value.trim(),desc:$("a_desc").value.trim(),img:ART.heroKey,alt:$("a_alt").value.trim(),date:$("a_date").value||artToday(),body:finalBody()};
+}
+function artWarnings(o){
+  const w=[], c=ART.cur, all=(o.title+" "+o.seo+" "+o.desc+" "+o.body.replace(/<[^>]+>/g," "));
+  const orig=c.orig?(c.orig.title+" "+c.orig.desc+" "+String(c.orig.body||"").replace(/<[^>]+>/g," ")):"";
+  const count=(s,re)=>(s.match(re)||[]).length;
+  const tt=o.seo||o.title;
+  if(tt&&!/sjdm|san jose del monte/i.test(tt)) w.push("Site rule: the title should include “SJDM” or “San Jose del Monte”.");
+  if(count(all,/zero[\s-]*(dp|down)/gi)>count(orig,/zero[\s-]*(dp|down)/gi)) w.push("Site rule: no new “Zero DP” wording. Use “Lowest DP” instead.");
+  if(/suzuki/i.test(all)&&count(all,/suzuki/gi)>count(orig,/suzuki/gi)) w.push("Site rule: don't mention Suzuki.");
+  if(count(all,/pre-?approved|guaranteed approval|sure approval|approved agad|100% approval/gi)>count(orig,/pre-?approved|guaranteed approval|sure approval|approved agad|100% approval/gi)) w.push("Financing wording must be “Pre-qualified, subject to bank approval.”");
+  if(o.desc&&(o.desc.length<70||o.desc.length>170)) w.push("Google description works best at about 120–160 characters.");
+  if(tt.length>70) w.push("The Google title is long; Google may cut it after about 60 characters.");
+  if(!o.alt&&o.img) w.push("Add a short description of the header photo (alt text).");
+  if(c.kind==="new"&&/₱|\bphp\s?\d/i.test(all)) w.push("Double-check every price against the official source before publishing. Never round or guess.");
+  if(c.orig&&c.orig.promo&&norm(o.body)!==norm(c.orig.body)) w.push("This article shows this month's promo figures. After you edit the body, those figures stop updating by themselves next month.");
+  return w;
+}
+function artErrors(o){
+  const e=[], c=ART.cur;
+  if(!o.title) e.push("Add a title.");
+  if(!o.desc) e.push("Add a Google description.");
+  if(c.kind==="new"){
+    if(!o.img) e.push("Add a header image.");
+    if(!o.body.replace(/<[^>]+>/g,"").trim()) e.push("Write the article body.");
+    if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(o.slug)) e.push("Web address: use lowercase letters, numbers and dashes only.");
+    const url="/"+o.base+"/"+o.slug+"/";
+    if(!c.published&&(ART.list.some(a=>a.url===url)||ART_RESERVED.has(url)||(ART.drafts[artName(o.base,o.slug)]&&o.slug!==c.origSlug))) e.push("That web address is already used. Change the slug.");
+  }
+  return e;
+}
+let artT=0;
+function artRefresh(){ clearTimeout(artT); artT=setTimeout(artRefreshNow,250); }
+function artRefreshNow(){
+  if(!ART.cur) return;
+  const o=artCollect();
+  if(ART.cur.kind==="new"&&!ART.cur.published&&!ART.slugTouched){ $("a_slug").value=slugify(o.title); o.slug=$("a_slug").value; }
+  const url="https://www.mitsubishi-sjdm.com/"+o.base+"/"+(o.slug||"…")+"/";
+  $("a_url").textContent=url;
+  const pt=o.seo||(o.title.length<=27&&o.title?o.title+" | Richard Cuagdan, Mitsubishi SJDM Bulacan":o.title);
+  $("serp_t").textContent=pt||"(title)"; $("serp_u").textContent=url; $("serp_d").textContent=o.desc||"(description)";
+  [["a_title",60],["a_seo",60],["a_desc",160]].forEach(([id,lim])=>{ const n=$(id).value.length, el=$(id+"_n"); el.textContent=n+" / "+lim; el.className="cnt"+(n>lim?" bad":""); });
+  const hs=heroSrc(); if(hs) $("a_hero").src=hs; else $("a_hero").removeAttribute("src");
+  const w=artWarnings(o), er=artErrors(o);
+  $("a_warn").innerHTML=(er.length||w.length)?`<div class="warnbox"><b>Before you publish</b><ul>${er.concat(w).map(x=>"<li>"+esc(x)+"</li>").join("")}</ul></div>`:'<div class="warnbox okb">Looks good. Preview it, then publish when ready.</div>';
+  $("a_live").srcdoc=artPreviewDoc(o,true);
+}
+function artPreviewDoc(o,live){
+  const body=ART.htmlMode?sanitizeHtml(displayBody($("a_html").value),true):sanitizeHtml($("a_body").innerHTML,true);
+  const d=o.date||artToday();
+  return `<!doctype html><html lang="en-PH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="${esc(location.origin)}/"><link rel="stylesheet" href="/assets/site.css?v=89812aef"><style>body{margin:0}.art{padding:28px 0 40px}<\/style><\/head><body><main><article class="art"><div class="w nar"><header><p class="kick">Guides &amp; Tips<\/p><h1>${esc(o.title||"(title)")}<\/h1><p class="muted">By <a href="#">Richard Cuagdan<\/a>, Mitsubishi Sales Executive · <time datetime="${esc(d)}">${esc(d)}<\/time><\/p><\/header>${heroSrc()?`<img class="aimg" src="${esc(heroSrc())}" alt="${esc(o.alt)}" width="640" height="427">`:""}${body}<\/div><\/article><\/main><\/body><\/html>`;
+}
+// payload for the worker
+function artPayload(o){
+  const c=ART.cur;
+  if(c.kind==="new"){
+    return {kind:"new",base:o.base,slug:o.slug,title:o.title,seo:o.seo,desc:o.desc,img:o.img,alt:o.alt||o.title,date:(c.orig&&c.orig.date)||o.date,body:o.body};
+  }
+  const a=c.orig, p=Object.assign({}, c.pubOv||{}, {kind:"override",base:a.base,slug:a.slug});
+  delete p.updated; delete p.date;
+  ["title","seo","desc","img","alt"].forEach(k=>{ if((o[k]||"")!==(a[k]||"")) p[k]=o[k]; });
+  if(!c.lock&&norm(o.body)!==norm(a.body)) p.body=o.body;
+  if(c.lock) delete p.body;
+  return p;
+}
+function artImages(o){
+  const used=Object.keys(ART.pending).filter(n=>o.body.includes(upPath(n))||o.img==="uploads/"+upStem(n));
+  return used.map(n=>({name:n,data:ART.pending[n].replace(/^data:[^,]*,/,"")}));
+}
+async function artSave(action){
+  if(ART.busy) return;
+  const c=ART.cur, o=artCollect();
+  if(action==="publish"||action==="draft"){
+    const er=artErrors(o).filter(x=>action==="publish"||/web address|slug/i.test(x));
+    if(action==="draft"&&!o.slug) er.push("Add a title first (the web address is made from it).");
+    if(er.length){ toast(er[0]); return; }
+  }
+  const art=action==="discard"||action==="unpublish"?{base:o.base,slug:action==="discard"?(c.draft?c.draft.slug:o.slug):o.slug}:artPayload(o);
+  if(c.kind==="override"&&action==="publish"&&Object.keys(art).filter(k=>!["kind","base","slug"].includes(k)).length===0&&!c.draft){ toast("There are no changes to publish."); return; }
+  ART.busy=true; ["a_draft","a_pub","a_modal_go","a_discard","a_unpub"].forEach(id=>$(id).disabled=true);
+  try{
+    const r=await artApi("save",{action,article:art,images:action==="draft"||action==="publish"?artImages(o):[]});
+    const k=artName(o.base,o.slug);
+    if(action==="draft"){
+      if(c.draft&&c.draft.slug!==o.slug){ try{ await artApi("save",{action:"discard",article:{base:c.draft.base,slug:c.draft.slug}}); delete ART.drafts[artName(c.draft.base,c.draft.slug)]; }catch(e){} }
+      c.draft=Object.assign({},art); c.origSlug=o.slug; ART.drafts[k]=c.draft;
+      toast("Draft saved. It is not on the website.", true);
+    }else if(action==="publish"){
+      delete ART.drafts[k]; c.draft=null;
+      const row={base:o.base,slug:o.slug,url:"/"+o.base+"/"+o.slug+"/",title:o.title,seo:o.seo,page_title:o.seo||o.title,desc:o.desc,img:o.img,alt:o.alt,date:art.date||(c.orig&&c.orig.date)||o.date,updated:artToday(),body:o.body,lock:c.lock,promo:!!(c.orig&&c.orig.promo),store:c.kind==="new"?"new":"override"};
+      const i=ART.list.findIndex(a=>a.url===row.url); if(i>=0) ART.list[i]=row; else ART.list.unshift(row);
+      if(c.kind==="override") c.pubOv=art;
+      c.orig=row; c.published=true;
+      toast("Published. The page updates on the website in about 1–2 minutes: "+row.url, true);
+    }else if(action==="discard"){
+      delete ART.drafts[artName(c.draft?c.draft.base:o.base, c.draft?c.draft.slug:o.slug)]; c.draft=null;
+      toast(r.nothing?"There was no saved draft.":"Draft discarded.", true);
+      if(!c.published){ artBack(); return; }
+      artFill(c.orig);
+    }else if(action==="unpublish"){
+      toast(c.kind==="override"?"Your edits were removed. The original article returns in about 1–2 minutes.":"Unpublished. The page disappears from the website in about 1–2 minutes.", true);
+      if(c.kind==="new"){ ART.list=ART.list.filter(a=>a.url!=="/"+o.base+"/"+o.slug+"/"); c.published=false; c.orig=null; }
+      else { c.pubOv=null; if(c.orig) c.orig.store=""; }
+    }
+    artLockFields(); artRefresh(); renderArtList();
+    return true;
+  }catch(e){ toast("Could not save: "+e.message); return false; }
+  finally{ ART.busy=false; ["a_draft","a_pub","a_modal_go","a_discard","a_unpub"].forEach(id=>$(id).disabled=false); }
+}
+function artBack(){ ART.cur=null; $("art_edit_view").hidden=true; $("art_list_view").hidden=false; renderArtList(); window.scrollTo(0,0); }
+function artShowPreview(forPublish){
+  const o=artCollect();
+  if(forPublish){ const er=artErrors(o); if(er.length){ toast(er[0]); return; } }
+  $("a_full").srcdoc=artPreviewDoc(o,false);
+  $("a_modal_t").textContent=forPublish?"Check the page, then publish":"Preview";
+  $("a_modal_go").hidden=!forPublish;
+  $("a_modal_hint").textContent=forPublish?("Goes live at /"+o.base+"/"+o.slug+"/ about 1–2 minutes after you press Publish now."):"Preview only. Nothing is saved.";
+  setPv(innerWidth<700?"m":"d");
+  $("a_modal").hidden=false;
+}
+function setPv(m){ $("pv_d").classList.toggle("on",m==="d"); $("pv_m").classList.toggle("on",m==="m"); $("a_full").style.width=m==="m"?"390px":"100%"; }
+// toolbar
+function rteCmd(cmd){
+  const ed=$("a_body");
+  if(cmd==="html"){
+    if(!ART.htmlMode){ $("a_html").value=finalBody(); ART.htmlMode=true; $("a_body").hidden=true; $("a_html").hidden=false; }
+    else { $("a_body").innerHTML=displayBody($("a_html").value); ART.htmlMode=false; $("a_html").hidden=true; $("a_body").hidden=false; }
+    $("a_tb").querySelector('[data-cmd=html]').classList.toggle("on",ART.htmlMode); artRefresh(); return;
+  }
+  if(ART.htmlMode){ toast("Switch off HTML mode to use the formatting buttons."); return; }
+  ed.focus();
+  const ex=(c,v)=>document.execCommand(c,false,v);
+  if(cmd==="h2"||cmd==="h3"||cmd==="p") ex("formatBlock","<"+cmd+">");
+  else if(cmd==="quote") ex("formatBlock","<blockquote>");
+  else if(cmd==="bold"||cmd==="italic"||cmd==="undo"||cmd==="redo"||cmd==="unlink") ex(cmd);
+  else if(cmd==="ul") ex("insertUnorderedList"); else if(cmd==="ol") ex("insertOrderedList");
+  else if(cmd==="link"){ const u=prompt("Link address (https://… or a page on this site like /promos/)"); if(u){ if(!/^(?:\/(?!\/)|#|https?:\/\/|mailto:|tel:)/i.test(u.trim())){ toast("Use a full https:// address or a /page/ on this site."); return; } ex("createLink",u.trim()); } }
+  else if(cmd==="table"){ const r=Math.min(20,Math.max(1,parseInt(prompt("How many rows (not counting the header)?","3"),10)||3)), cc=Math.min(6,Math.max(1,parseInt(prompt("How many columns?","2"),10)||2));
+    const T="tab"+"le"; ex("insertHTML","<"+T+"><thead><tr>"+Array.from({length:cc},(_, i)=>"<th>Heading "+(i+1)+"</th>").join("")+"</tr></thead><tbody>"+Array.from({length:r},()=>"<tr>"+"<td>&nbsp;</td>".repeat(cc)+"</tr>").join("")+"</tbody></"+T+"><p><br></p>"); }
+  else if(cmd==="img"){ ART.saveRange=saveSel(); $("a_body_file").click(); return; }
+  artRefresh();
+}
+function saveSel(){ const s=getSelection(); return s.rangeCount?s.getRangeAt(0).cloneRange():null; }
+function restoreSel(r){ if(!r) return; const s=getSelection(); s.removeAllRanges(); s.addRange(r); }
+function initArticles(){
+  $("a_base").innerHTML=(DATA.bases||[["tips","Tips"]]).map(b=>`<option value="${esc(b[0])}">${esc(b[1])}</option>`).join("");
+  try{ document.execCommand("defaultParagraphSeparator",false,"p"); document.execCommand("styleWithCSS",false,false); }catch(e){}
+  $("art_q").addEventListener("input",renderArtList); $("art_filter").onchange=renderArtList;
+  $("art_new").onclick=()=>openArticle(null,null);
+  $("art_back").onclick=()=>{ if(confirm("Leave this article? Unsaved changes are lost.")) artBack(); };
+  $("art_key_ok").onclick=()=>{ const k=$("art_key").value.trim(); if(!k) return; $("publish_key").value=k; artLoadDrafts(); };
+  ["a_title","a_seo","a_desc","a_alt","a_date","a_html"].forEach(id=>$(id).addEventListener("input",artRefresh));
+  $("a_base").onchange=artRefresh;
+  $("a_slug").addEventListener("input",()=>{ ART.slugTouched=true; const v=$("a_slug").value, s=v.toLowerCase().replace(/[^a-z0-9-]/g,"-").replace(/-{2,}/g,"-"); if(s!==v) $("a_slug").value=s; artRefresh(); });
+  $("a_body").addEventListener("input",artRefresh);
+  $("a_body").addEventListener("paste",ev=>{
+    const cd=ev.clipboardData; if(!cd) return; ev.preventDefault();
+    const h=cd.getData("text/html"), t=cd.getData("text/plain");
+    const clean=h?sanitizeHtml(h,false):esc(t).split(/\n{2,}/).map(p=>"<p>"+p.replace(/\n/g,"<br>")+"</p>").join("");
+    document.execCommand("insertHTML",false,clean); artRefresh();
+  });
+  $("a_tb").addEventListener("mousedown",ev=>{ if(ev.target.closest("button")) ev.preventDefault(); });
+  $("a_tb").addEventListener("click",ev=>{ const b=ev.target.closest("button[data-cmd]"); if(b) rteCmd(b.dataset.cmd); });
+  $("a_hero_up").onclick=()=>$("a_hero_file").click();
+  $("a_hero_file").onchange=async ev=>{ const f=ev.target.files[0]; ev.target.value=""; if(!f) return;
+    try{ const p=await readPhoto(f); ART.heroKey="uploads/"+upStem(p.name); ART.heroData=p.data; artRefresh(); toast("Photo ready. It uploads when you save or publish.", true); }catch(e){ toast(e.message); } };
+  $("a_body_file").onchange=async ev=>{ const f=ev.target.files[0]; ev.target.value=""; if(!f) return;
+    try{ const p=await readPhoto(f); const alt=(prompt("Describe this photo in a few words (for Google and screen readers)","")||"").replace(/[<>"]/g,"");
+      $("a_body").focus(); restoreSel(ART.saveRange);
+      document.execCommand("insertHTML",false,`<figure><img src="${p.data}" data-up="${p.name}" alt="${esc(alt)}" width="${p.w}" height="${p.h}"></figure><p><br></p>`); artRefresh(); }catch(e){ toast(e.message); } };
+  $("a_hero_pick").onclick=()=>{ renderPicker(); $("i_modal").hidden=false; $("i_q").focus(); };
+  $("i_q").addEventListener("input",renderPicker); $("i_modal_x").onclick=()=>$("i_modal").hidden=true;
+  $("a_prev").onclick=()=>artShowPreview(false);
+  $("a_pub").onclick=()=>artShowPreview(true);
+  $("a_modal_x").onclick=()=>$("a_modal").hidden=true;
+  $("a_modal_go").onclick=async()=>{ if(await artSave("publish")) $("a_modal").hidden=true; };
+  $("pv_d").onclick=()=>setPv("d"); $("pv_m").onclick=()=>setPv("m");
+  $("a_draft").onclick=()=>artSave("draft");
+  $("a_discard").onclick=()=>{ if(confirm("Delete this draft? The live page (if any) is not affected.")) artSave("discard"); };
+  $("a_unpub").onclick=()=>{ if(confirm(ART.cur.kind==="override"?"Remove all your edits to this article and restore the original version?":"Remove this article from the website? It stays saved in the website history.")) artSave("unpublish"); };
+}
+function renderPicker(){
+  const q=($("i_q").value||"").toLowerCase(), g=$("i_grid"); g.textContent="";
+  (DATA.images||[]).filter(k=>!q||k.toLowerCase().includes(q)).forEach(k=>{
+    const b=document.createElement("button"); b.type="button";
+    b.innerHTML=`<img loading="lazy" alt="" src="/assets/img/${esc(k)}.webp"><span>${esc(k)}</span>`;
+    b.onclick=()=>{ ART.heroKey=k; ART.heroData=""; $("i_modal").hidden=true; artRefresh(); };
+    g.appendChild(b);
+  });
+}
 $("tabbtn_edit").onclick=()=>setTab("edit");
 $("tabbtn_guide").onclick=()=>setTab("guide");
+$("tabbtn_art").onclick=()=>setTab("art");
 $("guide_open").onclick=openGuide;
 $("guide_key").addEventListener("keydown",ev=>{ if(ev.key==="Enter") openGuide(); });
 function decodeJwt(tok){
@@ -481,6 +1014,7 @@ function initEditor(){
   $("model").onchange=renderModel;
   $("review").onclick=()=>{ showDiff(); document.getElementById("diff").scrollIntoView({behavior:"smooth"}); };
   $("publish").onclick=publish;
+  initArticles();
   ["phone_display","phone_e164","email","hours","hours_open","hours_close","facebook","messenger","service_area","office_note","application_form_app","promo_year","promo_month","promo_updated","label_a","label_b","label_a_tl","label_b_tl","inclusions","freebies"].forEach(id=>{
     $(id).addEventListener("input", ()=>showDiff());
   });

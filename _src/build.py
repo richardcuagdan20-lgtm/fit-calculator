@@ -481,6 +481,12 @@ for _a in POSTS+TIPS:
     if _a["slug"] in XL:
         _u,_t=XL[_a["slug"]];_p=f'<p>See also: the <a href="/{_u}/">{_t}</a>.</p>\n';_i=_a["body"].rfind("<h2>Your next step</h2>")
         _a["body"]=_a["body"][:_i]+_p+_a["body"][_i:] if _i>=0 else _a["body"]+_p
+# ---------- editor article store (_src/articles/*.json): edits to existing articles + new articles from /update/. Drafts (_src/articles/drafts/) are never loaded.
+import articles as _ast
+from loanguide import OLD_SLUG as _ZO0
+_AST=_ast.apply({"guides":GUIDES,"tips":TIPS,"blog":POSTS},set(PAGES)|{"/guides/ofw-car-buying-guide/",f"/blog/{_ZO0}/"})
+_ast.process_uploads(R); _ast.remove_unpublished(R,_AST)
+ART_EXPORT=[]  # every article as rendered, for the editor's Articles tab (/update/articles.json)
 # ---------- guides / blog
 GT_ALL=[]  # (url,title,desc,date) of every article for the combined /tips/ index
 def articles(base,items,label,title=None,desc=None,intro=None):
@@ -494,7 +500,7 @@ def articles(base,items,label,title=None,desc=None,intro=None):
         if a.get("by"):
             ld[0]["author"]={"@type":"Person","@id":D+"/#richard","name":"Richard Cuagdan","jobTitle":a["by"],"url":D+"/about/"}
         body=a["body"]
-        for key,k,alt in FIGS.get(a["slug"],[]) if base!="guides" else []:
+        for key,k,alt in FIGS.get(a["slug"],[]) if base!="guides" and not a.get("_ovbody") else []:
             w,h=ILLS[k];tag=f'<figure class="fig"><img src="/assets/img/ill/{k}.webp" alt="{e(alt)}" width="{w}" height="{h}" loading="lazy" decoding="async"></figure>\n'
             i=body.find("<h2>"+key);assert i>=0,(a["slug"],key);body=body[:i]+tag+body[i:]
         top=f'<div class="box ans"><p><b>Quick answer:</b> {e(a["answer"])}</p></div>' if a.get("answer") else ""
@@ -504,6 +510,9 @@ def articles(base,items,label,title=None,desc=None,intro=None):
             fq=(W_FAQH(a["faq"]) if a.get("w1") else '<h2>Frequently asked questions</h2>'+"".join(f'<h3>{e(q)}</h3><p>{e(x)}</p>' for q,x in a["faq"]))
         others="".join(f'<li><a href="{u}">{e(t)}</a></li>' for u,t in a["more"]) if a.get("more") else "".join(f'<li><a href="/{base}/{b["slug"]}/">{e(b["title"])}</a></li>' for b in items if b is not a)
         if a.get("w1"): ld[0]["dateModified"]=a.get("mod",a["date"])
+        if a.get("updated"): ld[0]["dateModified"]=max(a["updated"],a["date"])
+        _ptitle=a.get("seo") or (a["title"]+" | Richard Cuagdan, Mitsubishi SJDM Bulacan" if len(a["title"])<=27 else a["title"])
+        ART_EXPORT.append({"base":base,"slug":a["slug"],"url":f"/{base}/{a['slug']}/","title":a["title"],"seo":a.get("seo",""),"page_title":_ptitle,"desc":a["desc"],"img":a["img"],"alt":a.get("alt",""),"date":a["date"],"updated":a.get("updated",""),"body":body,"lock":_ast.body_lock_reason(body),"promo":PROMO_LABEL in body,"store":a.get("_store","")})
         page(f"/{base}/{a['slug']}/",a.get("seo") or (a["title"]+" | Richard Cuagdan, Mitsubishi SJDM Bulacan" if len(a["title"])<=27 else a["title"]),a["desc"],
         f'''<article class="art"><div class="w nar"><header><p class="kick">{e(label)}</p><h1>{e(a["title"])}</h1><p class="muted">By <a href="/about/">Richard Cuagdan</a>, {a.get("by","Car Sales Executive")} · <time datetime="{a["date"]}">{a["date"]}</time></p></header>
 {img(a["img"],a["alt"],eager=True,cls="aimg")}
@@ -798,7 +807,7 @@ for _k,(_u,_t) in TL_ONLY.items():
     _s=_s.replace(LACTA,LACTA_TL)
     _s=_s.replace('<p class="abn">Written by ','<p class="abn">Isinulat ni ').replace('<a href="/about/">About Richard</a> · <a href="'+MSG+'" rel="noopener">Message Richard on Messenger</a>','<a href="/about/">Tungkol kay Richard</a> · <a href="'+MSG+'" rel="noopener">I-message si Richard sa Messenger</a>')
     open(_f,"w").write(_s)
-import update as _upd; _upd.write(R)
+import update as _upd; _upd.write(R,ART_EXPORT)
 # ---------- sitemap/robots
 PAGES.append("/privacy/")
 sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"  <url><loc>{D}{p}</loc><lastmod>2026-10-21</lastmod></url>\n" for p in PAGES)+"</urlset>\n"
