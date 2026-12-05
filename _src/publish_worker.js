@@ -6,6 +6,15 @@
  *   GOOGLE_CLIENT_ID — OAuth web client ID for Sign in with Google
  * Auth: valid Google ID token (or Cloudflare Access email) for
  * richard.cuagdan20@gmail.com, AND X-Publish-Key matching PUBLISH_KEY.
+ *
+ * Routes (the Cloudflare route is www.mitsubishi-sjdm.com/api/site-update*):
+ *   POST /api/site-update        publish editor changes (unchanged)
+ *   POST /api/site-update/guide  return the private "Access guide" (same auth)
+ *
+ * The Access guide text is NEVER stored in this public repo. The deploy step
+ * (kept outside the repo) swaps the ACCESS_GUIDE placeholder below for the
+ * private JSON at upload time. In the repo it stays null, so the guide route
+ * answers 404 until the private build is deployed.
  */
 const ALLOWED_EMAILS = ["richard.cuagdan20@gmail.com"];
 const ALLOWED_ORIGINS = new Set([
@@ -13,6 +22,7 @@ const ALLOWED_ORIGINS = new Set([
   "https://mitsubishi-sjdm.com",
 ]);
 const REPO = "richardcuagdan20-lgtm/fit-calculator";
+const ACCESS_GUIDE = /*__ACCESS_GUIDE__*/ null;
 
 function corsHeaders(origin) {
   const allow = ALLOWED_ORIGINS.has(origin) ? origin : "https://www.mitsubishi-sjdm.com";
@@ -28,7 +38,7 @@ function corsHeaders(origin) {
 function json(status, body, origin) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders(origin), "Content-Type": "application/json" },
+    headers: { ...corsHeaders(origin), "Content-Type": "application/json", "Cache-Control": "no-store" },
   });
 }
 
@@ -78,6 +88,11 @@ export default {
     }
     if (!(await authorized(request, env))) {
       return json(401, { error: "Unauthorized" }, origin);
+    }
+    const path = new URL(request.url).pathname.replace(/\/+$/, "");
+    if (path.endsWith("/guide")) {
+      if (!ACCESS_GUIDE) return json(404, { error: "Guide not installed" }, origin);
+      return json(200, { ok: true, guide: ACCESS_GUIDE }, origin);
     }
     if (!env.GITHUB_PAT) {
       return json(500, { error: "Publish is not connected yet" }, origin);

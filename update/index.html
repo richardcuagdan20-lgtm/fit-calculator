@@ -42,6 +42,26 @@ td input{padding:8px 10px}
 #who{color:var(--mut);font-size:13px;margin:8px 0 0}
 [hidden]{display:none!important}
 
+.tabs{display:flex;gap:8px;margin:0 0 16px;border-bottom:1px solid var(--line);padding-bottom:12px;flex-wrap:wrap}
+.tab{background:#232836;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+.tab[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.gintro{color:var(--mut);margin:0 0 14px}
+.gsteps{margin:0;padding-left:22px}
+.gsteps li{margin:0 0 8px}
+#tab_guide a{color:#7db4ff}
+#tab_guide .gnav a{color:var(--tx)}
+.svc{padding:14px 16px}
+.svc h3{margin:0 0 4px;font-size:16px}
+.svc .what{margin:0 0 10px;color:var(--mut);font-size:14px}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;font-size:14px;margin:0}
+.kv dt{color:var(--mut);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding-top:3px}
+.kv dd{margin:0;overflow-wrap:anywhere}
+.kv a{color:#7db4ff}
+.kv .chk{color:#fbbf24;font-weight:700}
+.gnav{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.gnav a{color:var(--tx);background:#232836;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;text-decoration:none}
+@media(max-width:760px){.kv{grid-template-columns:1fr}.kv dt{padding-top:6px}}
+
 @media(max-width:760px){
   .wide{overflow:auto}
   table{min-width:720px}
@@ -64,6 +84,11 @@ td input{padding:8px 10px}
 </div>
 <div id="app" hidden>
 <main>
+  <div class="tabs" role="tablist">
+    <button class="tab" type="button" role="tab" id="tabbtn_edit" aria-selected="true">Edit website</button>
+    <button class="tab" type="button" role="tab" id="tabbtn_guide" aria-selected="false">Access guide</button>
+  </div>
+  <div id="tab_edit">
   <p class="note">This page is not in the public menu. A small Editor link is also in the website footer, next to Admin. Nothing goes live until you press Publish and confirm. After you sign in, enter your publish key below. It is saved in your vault as “Mitsubishi SJDM publish key”.</p>
 
   <h2>Publish key</h2>
@@ -117,6 +142,19 @@ td input{padding:8px 10px}
   <h2>Review changes</h2>
   <div class="card">
     <div id="diff" class="diff">No changes yet.</div>
+  </div>
+  </div>
+  <div id="tab_guide" role="tabpanel" hidden>
+    <div class="card" id="guide_lock">
+      <h2 style="margin:0 0 8px">Access guide</h2>
+      <p class="gintro">Where everything the website depends on lives, so you can reach it even if Led is unavailable. It holds no passwords. It opens only after your Google sign-in and your publish key are checked by the server, and it is not part of this page's public code.</p>
+      <label for="guide_key">Publish key</label>
+      <input id="guide_key" type="password" autocomplete="current-password" spellcheck="false">
+      <div class="row" style="margin-top:12px"><button class="btn" type="button" id="guide_open">Unlock Access guide</button></div>
+      <p class="hint">Same key as on the Edit website tab (vault entry “Mitsubishi SJDM publish key”). The guide is shown on this screen only and is not saved on this device.</p>
+      <p id="guide_err" class="note" hidden></p>
+    </div>
+    <div id="guide_body" hidden></div>
   </div>
 </main>
 </div>
@@ -307,6 +345,102 @@ async function publish(){
     toast("Could not publish: "+err.message);
   }
 }
+
+function setTab(name){
+  const g=name==="guide";
+  $("tab_edit").hidden=g;
+  $("tab_guide").hidden=!g;
+  $("foot").hidden=g;
+  $("tabbtn_edit").setAttribute("aria-selected", g?"false":"true");
+  $("tabbtn_guide").setAttribute("aria-selected", g?"true":"false");
+  if(g){ try{ const k=$("publish_key").value||localStorage.getItem("mitsu_publish_key")||""; if(k&&!$("guide_key").value) $("guide_key").value=k; }catch(e){} }
+}
+function gEl(tag, cls, text){ const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+function gText(parent, text){
+  const re=/(https?:\/\/[^\s)"]+)/g; let last=0, m;
+  text=String(text);
+  while((m=re.exec(text))){
+    let url=m[1], tail="";
+    const t=url.match(/[.,;]+$/); if(t){ tail=t[0]; url=url.slice(0,-tail.length); }
+    if(m.index>last) parent.appendChild(document.createTextNode(text.slice(last,m.index)));
+    if(/^https:\/\//.test(url)){ const a=gEl("a",null,url); a.href=url; a.target="_blank"; a.rel="noopener noreferrer"; parent.appendChild(a); }
+    else parent.appendChild(document.createTextNode(url));
+    if(tail) parent.appendChild(document.createTextNode(tail));
+    last=m.index+m[1].length;
+  }
+  if(last<text.length) parent.appendChild(document.createTextNode(text.slice(last)));
+}
+function gRow(dl, label, value){
+  if(value==null||value==="") return;
+  dl.appendChild(gEl("dt",null,label));
+  const dd=gEl("dd"); gText(dd,value);
+  if(/^check\b/i.test(String(value))) dd.className="chk";
+  dl.appendChild(dd);
+}
+function renderGuide(g){
+  const body=$("guide_body"); body.textContent="";
+  const h=gEl("h2",null,g.title||"Access guide"); body.appendChild(h);
+  if(g.intro) body.appendChild(gEl("p","gintro",g.intro));
+  const lockRow=gEl("div","row"); const lockBtn=gEl("button","btn g","Lock guide"); lockBtn.type="button"; lockBtn.onclick=lockGuide; lockRow.appendChild(lockBtn);
+  if(g.updated) lockRow.appendChild(gEl("span","hint","Last updated "+g.updated));
+  body.appendChild(lockRow);
+  const nav=gEl("div","gnav"); nav.style.marginTop="14px";
+  (g.steps||[]).concat(g.groups||[]).forEach((x,i)=>{ const a=gEl("a",null,x.name||x.title); a.href="#g_"+i; a.onclick=function(ev){ ev.preventDefault(); const t=document.getElementById("g_"+i); if(t) t.scrollIntoView({behavior:"smooth"}); }; nav.appendChild(a); });
+  body.appendChild(nav);
+  let idx=0;
+  (g.steps||[]).forEach(st=>{
+    const h2=gEl("h2",null,st.title); h2.id="g_"+(idx++); body.appendChild(h2);
+    const card=gEl("div","card"); const ol=gEl("ol","gsteps");
+    (st.items||[]).forEach(t=>{ const li=gEl("li"); gText(li,t); ol.appendChild(li); });
+    card.appendChild(ol); body.appendChild(card);
+  });
+  (g.groups||[]).forEach(gr=>{
+    const h2=gEl("h2",null,gr.name); h2.id="g_"+(idx++); body.appendChild(h2);
+    (gr.services||[]).forEach(sv=>{
+      const card=gEl("div","card svc");
+      card.appendChild(gEl("h3",null,sv.name));
+      if(sv.what) card.appendChild(gEl("p","what",sv.what));
+      const dl=gEl("dl","kv");
+      gRow(dl,"Log in at",sv.login_url);
+      gRow(dl,"Account",sv.account);
+      gRow(dl,"Password",sv.password);
+      gRow(dl,"What to do",sv.todo);
+      (sv.ids||[]).forEach(p=>gRow(dl,p[0],p[1]));
+      card.appendChild(dl); body.appendChild(card);
+    });
+  });
+  if(g.footer) body.appendChild(gEl("p","hint",g.footer));
+}
+function lockGuide(){
+  $("guide_body").textContent=""; $("guide_body").hidden=true;
+  $("guide_lock").hidden=false; $("guide_key").value="";
+  window.scrollTo(0,0);
+}
+async function openGuide(){
+  const err=$("guide_err"); err.hidden=true;
+  const key=($("guide_key").value||"").trim();
+  if(!googleTok){ err.textContent="Sign in with Google first."; err.hidden=false; return; }
+  if(!key){ err.textContent="Enter your publish key first."; err.hidden=false; return; }
+  const btn=$("guide_open"); btn.disabled=true;
+  try{
+    const res=await fetch(ENDPOINT+"/guide",{method:"POST",headers:{"Content-Type":"application/json","X-Publish-Key":key,"X-Google-Token":googleTok},body:"{}",credentials:"include",cache:"no-store"});
+    if(res.status===401) throw new Error("The publish key or Google sign-in was not accepted.");
+    if(res.status===404) throw new Error("The Access guide has not been installed yet.");
+    if(!res.ok) throw new Error("Could not open the guide ("+res.status+").");
+    const data=await res.json();
+    if(!data||!data.guide) throw new Error("The guide came back empty.");
+    $("publish_key").value=key; try{ localStorage.setItem("mitsu_publish_key", key); }catch(e){}
+    renderGuide(data.guide);
+    $("guide_lock").hidden=true; $("guide_body").hidden=false;
+    window.scrollTo(0,0);
+  }catch(e){
+    err.textContent=e.message||"Could not open the guide."; err.hidden=false;
+  }finally{ btn.disabled=false; }
+}
+$("tabbtn_edit").onclick=()=>setTab("edit");
+$("tabbtn_guide").onclick=()=>setTab("guide");
+$("guide_open").onclick=openGuide;
+$("guide_key").addEventListener("keydown",ev=>{ if(ev.key==="Enter") openGuide(); });
 function decodeJwt(tok){
   const p=tok.split(".")[1];
   if(!p) throw new Error("bad token");
