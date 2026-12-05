@@ -1,4 +1,5 @@
 name: Rebuild site after editor update
+# Runs on editor publishes: site details/promos (repository_dispatch) and Articles tab saves (push of _src/articles/** or uploaded photos).
 
 on:
   push:
@@ -6,6 +7,8 @@ on:
     paths:
       - "_src/site.json"
       - "_src/optionAB_oct2026.json"
+      - "_src/articles/**"
+      - "assets/img/uploads/**"
       - ".github/workflows/rebuild-site.yml"
   repository_dispatch:
     types: [site-update]
