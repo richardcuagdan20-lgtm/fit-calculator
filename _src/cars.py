@@ -291,11 +291,11 @@ def C_dpterm(slug):
         ab=v.get("ab") or {}
         opts=[(ab.get(k+"_dp"),ab.get(k+"_mo")) for k in ("a","b") if ab.get(k+"_dp") and ab.get(k+"_mo")]
         for dp,mo in opts: rows+=f'<tr><th scope="row">{e(C_short(v,m))}</th><td>{f(C_srp(v))}</td><td>{f(dp)}</td><td><b>{f(mo)}</b>/mo</td></tr>'
-    return f'{W_badge()}<div class="tw"><table class="pt"><thead><tr><th scope="col">Variant</th><th scope="col">SRP</th><th scope="col">Down payment</th><th scope="col">Monthly (60 months)</th></tr></thead><tbody>{rows}</tbody></table></div><p class="muted">Published promo options with a down payment, 60 months, all-in. November promo pending; figures change monthly. {MSQ}.</p>'
+    return f'{W_badge()}<div class="tw"><table class="pt"><thead><tr><th scope="col">Variant</th><th scope="col">SRP</th><th scope="col">Down payment</th><th scope="col">Monthly (60 months)</th></tr></thead><tbody>{rows}</tbody></table></div><p class="muted">Published promo options with a down payment, 60 months, all-in. {FRESH}; figures can change monthly. {MSQ}.</p>'
 C_ref("xpander-monthly-amortization",title="Mitsubishi Xpander Monthly Installment 2026",seo="Xpander Monthly Installment 2026: DP and Amortization",
- desc="Sample Xpander monthly installment per variant and down payment (Oct 2026 promo basis). Pre-qualified, subject to bank approval. SJDM.",
- answer=f"On the Oct 2026 promo basis, the Xpander GLX M/T starts at {f(_xl[0])} DP and {f(_xl[1])} a month for 60 months, all-in. November promo pending.",crumbs=CR_C("xpander","Xpander"),
- faq=[("What is the Xpander monthly installment?",f"From {f(_xl[1])} a month on the GLX M/T with {f(_xl[0])} DP (60 months, all-in, Oct 2026 promo basis). {MSQ}."),
+ desc=f"Sample Xpander monthly installment per variant and down payment ({FRESH}). Pre-qualified, subject to bank approval. SJDM.",
+ answer=f"On the current {FRESH}, the Xpander GLX M/T starts at {f(_xl[0])} DP and {f(_xl[1])} a month for 60 months, all-in.",crumbs=CR_C("xpander","Xpander"),
+ faq=[("What is the Xpander monthly installment?",f"From {f(_xl[1])} a month on the GLX M/T with {f(_xl[0])} DP (60 months, all-in, {FRESH}). {MSQ}."),
   ("Does a bigger down payment lower the monthly?","Yes. The table shows two published options per variant; a larger DP gives a lower monthly and a smaller total."),
   ("Can I choose a shorter term?","Yes. Use the calculator on this page to compare terms; the bank confirms the final figures."),
   ("What income do I need?","A common guide is a monthly installment of about 30 to 35 percent of gross monthly income. Take the 2-minute assessment for a Pre-qualified estimate.")],
@@ -370,7 +370,7 @@ def _plrows():
 PL_FAQ=[("What is the Mitsubishi price list 2026?",f"The table on this page lists every 2026 Mitsubishi model and variant sold in the Philippines with its SRP ({FRESH})."),
  ("Which Mitsubishi car for sale in the Philippines is the cheapest?",f"The Mirage GLX 1.2G M/T hatchback, at {f(720000)} SRP ({FRESH})."),
  ("Are freight and handling included in the SRP?","No. SRPs exclude freight and handling. The monthly promo packages are all-in; ask Richard for the breakdown of your unit."),
- ("How often do Mitsubishi prices change?","Mitsubishi Motors Philippines updates its price list from time to time, and promos change monthly. This page will be updated when the November list is confirmed."),
+ ("How often do Mitsubishi prices change?",f"Mitsubishi Motors Philippines updates its price list from time to time, and promos change monthly. This page shows the current {FRESH}."),
  ("What does 'Low DP' mean in the table?","It is the lowest published promo option that has a down payment, with its sample monthly for 60 months, all-in. "+MSQ+"."),
  ("Can I get a quote for one variant?","Yes. Tap Get a quote on any row to message Richard, authorized Mitsubishi sales executive in San Jose del Monte (SJDM).")]
 _plchips="".join(f'<a class="chip" href="#pl-{s}">{e(WM[s]["name"])}</a>' for _,ss in PL_GROUPS for s in ss)
@@ -456,7 +456,7 @@ C_local("mitsubishi-quezon-city","Quezon City","Mitsubishi Quezon City Buyers | 
 # ================= A12/A17 FAQ blocks injected into non-article pages + scrub of every changed path
 C_INJ={"/loan-assessment/":("Mitsubishi car loan: common questions",[("Can I apply for a Mitsubishi car loan online?","Yes. This free assessment gives a Pre-qualified estimate in a few minutes; the final decision is the bank's (Pre-qualified, subject to bank approval)."),("Which documents will the bank ask for?","Two valid IDs, proof of billing and proof of income for your employment type. See the car loan requirements guide."),("Does the assessment affect my credit?","No. It is an estimate based on your answers; no bank application is filed until you decide to proceed.")]),
  "/brochures/":("Mitsubishi brochure download: common questions",[("How do I read or download a Mitsubishi brochure?","Tap Read brochure to view the official PDF on this site. If you want the file itself, tap Download official PDF; that opens from the official Mitsubishi Motors Philippines website."),("Do brochures show the current price?","No. Brochures cover features and specs. For prices, see the Mitsubishi price list; for this month's promo, message Richard."),("Can I get a brochure for a specific variant?","Message Richard and he will send the spec sheet for the variant you are considering.")]),
- "/promos/":("Promo terms",[("How long is a promo valid?","Each promo is valid for the stated month only, subject to bank approval and change without notice. November update pending."),("Are the promo prices all-in?","Promo packages bundle LTO registration, insurance and chattel mortgage on a 60-month term. Ask Richard for your unit's breakdown."),("What are fuel points?","Selected variants come with fuel points (for example, 10K Fuel Points) in the promo. Ask Richard which variants qualify this month."),("Is a promo the same as bank approval?","No. Promos are Pre-qualified, subject to bank approval.")])}
+ "/promos/":("Promo terms",[("How long is a promo valid?",f"Each promo is valid for the stated month only, subject to bank approval and change without notice. Current {FRESH}."),("Are the promo prices all-in?","Promo packages bundle LTO registration, insurance and chattel mortgage on a 60-month term. Ask Richard for your unit's breakdown."),("What are fuel points?","Selected variants come with fuel points (for example, 10K Fuel Points) in the promo. Ask Richard which variants qualify this month."),("Is a promo the same as bank approval?","No. Promos are Pre-qualified, subject to bank approval.")])}
 C_PATHS+=["/loan-assessment/","/brochures/","/promos/"]
 def C_SCRUB(R):
     import re as _r

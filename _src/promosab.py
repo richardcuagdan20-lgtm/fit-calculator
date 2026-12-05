@@ -173,7 +173,7 @@ html.ab-popon,html.ab-popon body{overflow:hidden}html:not(.ab-open) [data-a]{cur
 {POP}<script type="text/plain" id="ab-a">{blob}</script>
 {labels}<script src="/assets/lead.js?v={lv}" defer></script><script src="/assets/promos.js?v={jv}" defer></script><script src="/assets/inquiry.js?v={qv}" defer></script>'''
     page("/promos/","Mitsubishi Promo 2026 | SJDM, San Jose del Monte",
-     "Current Mitsubishi low DP and monthly offers per model in SJDM, Bulacan. November update pending. Pre-qualified, subject to bank approval.",
+     "Current Mitsubishi low DP and monthly offers per model in SJDM, Bulacan. "+_PL+" offers. Pre-qualified, subject to bank approval.",
      body, crumbs=[("/","Home"),("/promos/","Promos")])
     return [r["unit"] for r in rs]
 

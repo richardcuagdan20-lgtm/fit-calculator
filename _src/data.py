@@ -1,5 +1,7 @@
 D="https://www.mitsubishi-sjdm.com"
 import json as _json, os as _os, re as _re, calendar as _cal
+from datetime import datetime as _dt
+from zoneinfo import ZoneInfo as _ZoneInfo
 SITE=_json.load(open(_os.path.join(_os.path.dirname(__file__),"site.json")))
 FB=SITE.get("facebook") or "https://www.facebook.com/504759566043148"
 MSG=SITE.get("messenger") or "https://m.me/504759566043148"
@@ -14,19 +16,27 @@ SERVICE_AREA=SITE.get("service_area") or "Serving San Jose del Monte (SJDM), Bul
 APP_FORM=SITE.get("application_form_app") or "https://richard-mitsu-application-form.grok.me"
 SITECHAT=False  # SHELVED 2026-10-29 (Messenger is the main chat route). Own site-wide chat bubble (needs webhook v8). One-line flip: True, then python3 _src/build.py
 # ==== PROMO MONTH (single source of truth) ====
-# Monthly update = change site.json promo.year / promo.month / promo.updated (or PROMO_YM below as fallback).
-# Peso figures live separately in _src/optionAB_oct2026.json.
+# Visible month labels use the current month/year in Asia/Manila, so they switch on the 1st with no manual edit.
+# site.json promo.year / promo.month / promo.updated still record when figures were last confirmed.
+# Peso figures live separately in _src/optionAB_oct2026.json (unchanged unless Richard updates them).
 _pr=SITE.get("promo") or {}
-PROMO_YM=(int(_pr.get("year") or 2026), int(_pr.get("month") or 11)); PROMO_UPDATED=str(_pr.get("updated") or "2026-11-04")
+_now_mnl=_dt.now(_ZoneInfo("Asia/Manila"))
+PROMO_YM=(_now_mnl.year, _now_mnl.month)
+PROMO_UPDATED=str(_pr.get("updated") or "2026-11-04")
 _pl=SITE.get("promo_labels") or {}
 LABEL_LOWEST_DP=_pl.get("lowest_dp") or "Lowest DP"
 LABEL_LOWEST_MO=_pl.get("lowest_monthly") or "Lowest Monthly"
 LABEL_LOWEST_DP_TL=_pl.get("lowest_dp_tl") or "Pinakamababang DP"
 LABEL_LOWEST_MO_TL=_pl.get("lowest_monthly_tl") or "Pinakamababang monthly"
 PROMO_MONTH=_cal.month_name[PROMO_YM[1]]; PROMO_YEAR=str(PROMO_YM[0])
-PROMO_LABEL=f"{PROMO_MONTH} {PROMO_YEAR}"                      # "November 2026"
-PROMO_SHORT=f"{_cal.month_abbr[PROMO_YM[1]]} {PROMO_YEAR}"       # "Nov 2026"
-PROMO_END=f"{PROMO_YEAR}-{PROMO_YM[1]:02d}-{_cal.monthrange(*PROMO_YM)[1]:02d}"  # "2026-11-30"
+PROMO_LABEL=f"{PROMO_MONTH} {PROMO_YEAR}"                      # e.g. "December 2026"
+PROMO_SHORT=f"{_cal.month_abbr[PROMO_YM[1]]} {PROMO_YEAR}"       # e.g. "Dec 2026"
+PROMO_END=f"{PROMO_YEAR}-{PROMO_YM[1]:02d}-{_cal.monthrange(*PROMO_YM)[1]:02d}"  # last day of current month
+_FIL_MONTHS=("","Enero","Pebrero","Marso","Abril","Mayo","Hunyo","Hulyo","Agosto","Setyembre","Oktubre","Nobyembre","Disyembre")
+_FIL_SHORT=("","Ene","Peb","Mar","Abr","May","Hun","Hul","Ago","Set","Okt","Nob","Dis")
+PROMO_MONTH_FIL=_FIL_MONTHS[PROMO_YM[1]]
+PROMO_LABEL_FIL=f"{PROMO_MONTH_FIL} {PROMO_YEAR}"
+PROMO_SHORT_FIL=f"{_FIL_SHORT[PROMO_YM[1]]} {PROMO_YEAR}"
 WEBHOOK="https://script.google.com/macros/s/AKfycbzP4moZ9QL3YB_liQsoqM80o9IfTBa-GMapQg1uLJF1xAOPLyvJ6PVhHb-nQ7A__hWsTA/exec"
 PIXEL="1820790069172672"
 def f(n): return "₱"+format(n,",")
@@ -152,6 +162,6 @@ for _m in MODELS:
             _v["srp"]=int(_r["srp"])
         _v["promo"]=P([(dplabel(_r["a_dp"]),_r["a_mo"])]+([(dplabel(_r["b_dp"]),_r["b_mo"])] if _bok else []),_fuel,srp=_old.get("srp") or (None if _v["srp"] else _r["srp"]))
         _v["ab"]=dict(a_dp=_r["a_dp"],a_mo=_r["a_mo"],b_dp=_r["b_dp"] if _bok else None,b_mo=_r["b_mo"] if _bok else None,srp=_r["srp"])
-# ---- PRICE FRESHNESS (Wave 1, draft): ONE setting for every price badge on hub/model/price pages. Edit here when the November list lands.
-FRESH="Oct 2026 list, November update pending"
-FRESH_SHORT="Oct 2026 list"
+# ---- PRICE FRESHNESS: describes the current month's offers (auto month, Asia/Manila).
+FRESH=f"{PROMO_LABEL} offers"
+FRESH_SHORT=f"{PROMO_SHORT} offers"

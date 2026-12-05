@@ -2,7 +2,7 @@ from data import PROMO_LABEL as _PL  # promo month (data.py)
 # Wave 1-4 (DRAFT, branch draft-wave1, Nov 2026): hubs, model page upgrades, new and refreshed articles, site-wide design helpers.
 # exec()'d inside build.py right before the model pages (uses page, img, e, f, MODELS, MSG, D, POSTS, FIGS, CALC, offers_ld, rx_alt ...).
 # House rules: English only; low DP wording only; "Pre-qualified, subject to bank approval"; fuel points without a peso sign;
-# Mitsubishi specs only as "according to Mitsubishi Motors" (MANUFACTURER_CLAIMS.md); no competitor prices; prices = Oct 2026 list (FRESH).
+# Mitsubishi specs only as "according to Mitsubishi Motors" (MANUFACTURER_CLAIMS.md); no competitor prices; prices = FRESH (current month offers).
 import re as _w_re
 from drafts import BY
 W_MOD="2026-11-05"
@@ -242,7 +242,7 @@ W_A(slug="destinator-price-philippines",car="destinator",date="2026-10-22",img="
 '''+W_cta("destinator","Destinator","destinator")),
 W_A(slug="outlander-phev-price-philippines",car="outlander-phev",img="op_gt",alt="Mitsubishi Outlander PHEV GT plug-in hybrid SUV",crumbs=CR_PH,
  title="Outlander PHEV Price Philippines 2026, DP and Monthly",seo="Outlander PHEV Price Philippines 2026 | SJDM Bulacan",
- desc="Outlander PHEV price Philippines (Oct 2026 list, November update pending), low DP and monthly, Pre-qualified, subject to bank approval. SJDM.",
+ desc=f"Outlander PHEV price Philippines ({FRESH}), low DP and monthly, Pre-qualified, subject to bank approval. SJDM.",
  answer=f"The Mitsubishi Outlander PHEV GT 2.4G AWD has an SRP of {W_from('outlander-phev')} in the Philippines ({FRESH}).",
  faq=[("How much is the Outlander PHEV in the Philippines?",f"{W_from('outlander-phev')} SRP for the GT 2.4G AWD, {FRESH}."),
   ("What is the Outlander PHEV monthly?",f"From {f(_opl[1])} a month with {f(_opl[0])} DP, 60 months, all-in. {MSQ}."),
@@ -262,7 +262,7 @@ W_A(slug="outlander-phev-price-philippines",car="outlander-phev",img="op_gt",alt
 '''+W_cta("outlander-phev","Outlander PHEV","outlander-phev")),
 W_A(slug="triton-price-philippines",car="triton",img="tr_lineup",alt="Mitsubishi Triton pickup lineup",crumbs=CR_TR,
  title="Triton Price Philippines 2026: Every Variant, DP, Monthly",seo="Triton Price Philippines 2026, All Variants | SJDM",
- desc="Triton price Philippines per variant (Oct 2026 list, November pending), low DP and sample monthly. Pre-qualified, subject to bank approval. SJDM.",
+ desc=f"Triton price Philippines per variant ({FRESH}), low DP and sample monthly. Pre-qualified, subject to bank approval. SJDM.",
  answer=f"The Mitsubishi Triton price in the Philippines runs from {W_from('triton')} (GL 2WD M/T) to {f(2359000)} (Athlete 4WD A/T), {FRESH}.",
  faq=[("How much is the Triton in the Philippines?",f"From {W_from('triton')} for the GL 2WD M/T to {f(2359000)} for the Athlete 4WD A/T ({FRESH})."),
   ("What is the cheapest Triton automatic?",f"The Triton GX 2.4D 2WD A/T at {f(1430000)} SRP."),

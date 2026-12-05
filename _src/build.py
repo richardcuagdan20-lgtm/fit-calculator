@@ -41,6 +41,69 @@ GT_LAND=set()  # landing-guide paths, filled by landing.py
 from figs import FIGS
 ILLS=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"ill_sizes.json")))
 def e(s): return html.escape(s,quote=True)
+
+def _promo_month_built():
+    return {"long":{"en":PROMO_LABEL,"fil":PROMO_LABEL_FIL},"short":{"en":PROMO_SHORT,"fil":PROMO_SHORT_FIL},"month":{"en":PROMO_MONTH,"fil":PROMO_MONTH_FIL}}
+def _promo_month_script():
+    js=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"promo_month.js")).read()
+    return '<script id="promo-month-js">window.PROMO_MONTH_BUILT='+json.dumps(_promo_month_built(),ensure_ascii=False)+";\n"+js+"</script>"
+def _promo_month_fixed_fact(text,start,needle):
+    """True when month+year is a dated list like 'October, November and December 2026', not a promo label."""
+    import re
+    prev=text[max(0,start-48):start]
+    nxt=text[start+len(needle):start+len(needle)+24]
+    if re.search(r"(January|February|March|April|May|June|July|August|September|October|November|December),?\s+(and\s+)?$",prev,re.I):
+        if not re.match(r"\s*(promo|offers|only|list|dealer|option|monthly|figures|valid|price)",nxt,re.I):
+            return True
+    return False
+def _wrap_promo_months_body(body):
+    import re
+    skip_open=re.compile(r'^<(script|style|noscript|time|textarea|code)\b',re.I)
+    skip_close=re.compile(r'^</(script|style|noscript|time|textarea|code)>',re.I)
+    parts=re.split(r'(<[^>]+>)',body); skip=0; inside=0; out=[]
+    def sub(text,needle,kind,loc):
+        if not needle or needle not in text: return text
+        locattr=(' data-locale="'+loc+'"') if loc!="en" else ""
+        span='<span class="js-promo-month" data-fmt="'+kind+'"'+locattr+">"+needle+"</span>"
+        out=[]; i=0
+        while True:
+            n=text.find(needle,i)
+            if n<0: out.append(text[i:]); break
+            if _promo_month_fixed_fact(text,n,needle): out.append(text[i:n+len(needle)]); i=n+len(needle)
+            else: out.append(text[i:n]+span); i=n+len(needle)
+        return "".join(out)
+    def wrap_text(t):
+        if not t: return t
+        for needle,loc in ((PROMO_LABEL,"en"),(PROMO_LABEL_FIL,"fil")): t=sub(t,needle,"long",loc)
+        for needle,loc in ((PROMO_SHORT,"en"),(PROMO_SHORT_FIL,"fil")): t=sub(t,needle,"short",loc)
+        for month,loc in ((PROMO_MONTH,"en"),(PROMO_MONTH_FIL,"fil")):
+            locattr=(' data-locale="'+loc+'"') if loc!="en" else ""
+            span='<span class="js-promo-month" data-fmt="month"'+locattr+">"+month+"</span>"
+            t=t.replace("this "+month,"this "+span)
+            t=t.replace(month+" promo",span+" promo")
+        return t
+    for part in parts:
+        if part.startswith("<"):
+            if skip_open.match(part): skip+=1
+            elif skip_close.match(part): skip=max(0,skip-1)
+            if re.match(r'<span\b[^>]*\bjs-promo-month\b',part,re.I): inside+=1
+            elif part.lower().startswith("</span>") and inside: inside-=1
+            out.append(part)
+        elif skip or inside: out.append(part)
+        else: out.append(wrap_text(part))
+    return "".join(out)
+def stamp_promo_month(html):
+    import re
+    if not html: return html
+    m=re.search(r'(<body\b[^>]*>)(.*)(</body>)',html,re.S|re.I)
+    if m:
+        html=html[:m.start()]+m.group(1)+_wrap_promo_months_body(m.group(2))+m.group(3)+html[m.end():]
+    if 'id="promo-month-js"' not in html:
+        script=_promo_month_script()
+        if "</body>" in html: html=html.replace("</body>",script+"\n</body>",1)
+        elif "</html>" in html: html=html.replace("</html>",script+"\n</html>",1)
+    return html
+
 def page(path,title,desc,body,ld=None,ogtype="website",img="/assets/img/xpglx_x37.webp",noindex=False,crumbs=None,og=None,cta=True):
     url=D+path
     import og as _og
@@ -132,6 +195,7 @@ def page(path,title,desc,body,ld=None,ogtype="website",img="/assets/img/xpglx_x3
 </body>
 </html>
 '''
+    h=stamp_promo_month(h)
     d=R+path; os.makedirs(d,exist_ok=True)
     open(d+"index.html","w").write(h)
     if not noindex: PAGES.append(path)
@@ -880,6 +944,11 @@ for _f in _gl.glob(R+'/**/*.html',recursive=True):
     if _n!=_s: open(_f,'w').write(_n)
 W_SCRUB(R)
 C_SCRUB(R)
+# --- Auto month labels: wrap visible month+year in spans and inject Asia/Manila JS (after all HTML post-processing).
+for _f in _gl.glob(R+'/**/*.html',recursive=True):
+    if '/_src/' in _f.replace('\\','/'): continue
+    _s=open(_f).read(); _n=stamp_promo_month(_s)
+    if _n!=_s: open(_f,'w').write(_n)
 # --- sitemap lastmod = date the page's main content last changed (content hash; state in _src/lastmod.json). Computed after all post-processing.
 import json as _js, hashlib as _hl, datetime as _dt2
 _LMF=os.path.join(os.path.dirname(os.path.abspath(__file__)),"lastmod.json")
